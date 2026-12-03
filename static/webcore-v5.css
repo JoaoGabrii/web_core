@@ -1,0 +1,307 @@
+/* WebCore — Premium editorial design (desktop + mobile). Inspired by the
+   user's visual references: dark oversized typography, warm light sections,
+   strong boundaries and generous spacing. Original client imagery preserved. */
+:root{
+ --neo-ink:#0b1019;--neo-ink2:#111a28;--neo-paper:#f4f4f1;
+ --neo-white:#f8faff;--neo-text:#152035;--neo-muted:#728098;
+ --neo-blue:#82aaff;--neo-primary:#467af0;--neo-line:#303c50;
+ --neo-width:1280px;
+}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body.webcore-v5{margin:0;background:var(--neo-ink);color:var(--neo-white);font-family:'DM Sans',system-ui,sans-serif;overflow-x:hidden}
+body.webcore-v5 *{box-sizing:border-box}
+body.webcore-v5 a{text-decoration:none}
+body.webcore-v5 button{cursor:pointer}
+body.webcore-v5 button:disabled{opacity:.6;cursor:not-allowed}
+body.webcore-v5 :is(a,button,input,textarea,summary):focus-visible{outline:3px solid #92b7ff;outline-offset:4px}
+body.webcore-v5 .neo-container{width:min(var(--neo-width),calc(100% - 80px));margin-inline:auto}
+body.webcore-v5 .neo-skip{position:fixed;z-index:200;top:-120px;left:12px;padding:12px 18px;background:#fff;color:#141d29;border-radius:6px}
+body.webcore-v5 .neo-skip:focus{top:12px}
+body.webcore-v5 .neo-header{position:sticky;z-index:90;top:0;background:#0a1018ed;border-bottom:1px solid #ffffff20;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+body.webcore-v5 .neo-nav{height:82px;display:flex;align-items:center;justify-content:space-between;gap:25px}
+body.webcore-v5 .neo-brand{font-family:Manrope,'DM Sans',sans-serif;letter-spacing:-1.3px;font-weight:850;font-size:25px;line-height:1;display:inline-flex;gap:12px;align-items:center;color:#f8faff;white-space:nowrap}
+body.webcore-v5 .neo-brand .brand-dot{color:#8aafff}
+body.webcore-v5 .neo-brand .brand-mark{display:grid;place-items:center;width:42px;height:42px;color:#8db6ff;background:#2336564d;border:1px solid #85a9ee65;border-radius:12px;padding:7px}
+body.webcore-v5 .neo-brand .wc-monogram{width:100%;height:100%}
+body.webcore-v5 .neo-links{display:flex;gap:clamp(16px,2.2vw,38px);align-items:center;position:static;background:none;border:0;padding:0}
+body.webcore-v5 .neo-links a{font-size:12px;font-weight:700;color:#cbd4e3;transition:color .18s}
+body.webcore-v5 .neo-links a:hover{color:#fff}
+body.webcore-v5 .neo-header-cta{display:inline-flex;gap:11px;align-items:center;justify-content:center;border:1px solid #8aaaff;background:#f7faff;color:#0d1727;border-radius:4px;padding:12px 15px;font-weight:800;font-size:11px;letter-spacing:.015em;white-space:nowrap;transition:transform .2s,background .2s}
+body.webcore-v5 .neo-header-cta:hover{background:#dce9ff;transform:translateY(-1px)}
+body.webcore-v5 .neo-header-cta .cart-count{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#467af0;color:#fff;font-size:10px}
+body.webcore-v5 .neo-menu-toggle{display:none;padding:10px;border:1px solid #6b83a34d;border-radius:4px;min-width:43px;height:43px;background:#151f30;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+body.webcore-v5 .neo-menu-toggle span{width:19px;height:2px;background:white;border-radius:2px}
+
+/* THE HERO — one statement, one visual, one CTA */
+body.webcore-v5 .neo-hero{position:relative;min-height:min(835px,calc(100svh - 82px));background:#090e17;isolation:isolate;overflow:hidden;color:#fff;border-bottom:1px solid #5d79a069}
+body.webcore-v5 .neo-hero:before{content:"";pointer-events:none;position:absolute;inset:0;background:radial-gradient(circle at 70% 45%,#2745746b,transparent 44%),linear-gradient(135deg,#080d17,transparent 70%);z-index:-2}
+body.webcore-v5 .neo-hero-grid{position:absolute;inset:0;z-index:-1;opacity:.37;background-image:linear-gradient(#6c8db915 1px,transparent 1px),linear-gradient(90deg,#6c8db915 1px,transparent 1px);background-size:84px 84px;mask-image:linear-gradient(90deg,transparent,#000 52%,transparent)}
+body.webcore-v5 .neo-hero-inner{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:min(835px,calc(100svh - 82px));padding:95px 0 30px}
+body.webcore-v5 .neo-hero-content{max-width:950px;position:relative;z-index:3}
+body.webcore-v5 .neo-eyebrow{font-size:10px;letter-spacing:.17em;font-weight:900;color:#a9bcdb;display:flex;align-items:center;gap:11px;margin-bottom:39px;text-transform:uppercase}
+body.webcore-v5 .neo-signal{width:8px;height:8px;border-radius:50%;background:#86b1ff;box-shadow:0 0 0 5px #86b1ff20}
+body.webcore-v5 .neo-eyebrow-line{width:32px;height:1px;background:#7897c287}
+body.webcore-v5 .neo-hero h1{font:850 clamp(55px,7.85vw,118px)/.99 Manrope,'DM Sans',sans-serif;letter-spacing:-.08em;max-width:1050px;margin:0;text-wrap:balance;color:#fff;text-transform:none}
+body.webcore-v5 .neo-hero h1 em{font-style:normal;color:#80aaff}
+body.webcore-v5 .neo-hero h1>span{color:#eff4ff}
+body.webcore-v5 .neo-hero-lead{max-width:575px;color:#aebed3;font-size:clamp(15px,1.4vw,17px);line-height:1.77;margin:35px 0 27px}
+body.webcore-v5 .neo-hero-actions{display:flex;align-items:center;flex-wrap:wrap;gap:22px}
+body.webcore-v5 .neo-button{appearance:none;display:inline-flex;align-items:center;justify-content:space-between;gap:22px;min-height:49px;padding:15px 19px;border-radius:3px;border:1px solid transparent;font-size:12px;font-weight:850;letter-spacing:.015em;line-height:1.3;transition:transform .18s,background .18s,color .18s}
+body.webcore-v5 .neo-button:hover{transform:translateY(-2px)}
+body.webcore-v5 .neo-button-bright{background:#83aeff;color:#0b1524;border-color:#a4c4ff}
+body.webcore-v5 .neo-button-bright:hover{background:#a6c6ff;color:#091322}
+body.webcore-v5 .neo-button-ink{background:#111827;color:#fff;border-color:#111827}
+body.webcore-v5 .neo-button-ink:hover{background:#28446e}
+body.webcore-v5 .neo-text-link{font-size:12px;color:#d5e1ef;border-bottom:1px solid #7892b9;padding-bottom:8px;font-weight:700;display:inline-flex;align-items:center;gap:17px}
+body.webcore-v5 .neo-text-link:hover{color:#fff;border-color:#fff}
+body.webcore-v5 .neo-hero-orb{position:absolute;right:-12%;top:6%;width:min(67vw,850px);aspect-ratio:1;z-index:-1;opacity:.92;pointer-events:none;filter:blur(.2px)}
+body.webcore-v5 .neo-orb-disc{position:absolute;inset:10%;border-radius:50%;background:radial-gradient(circle at 38% 25%,#adc9ff 0%,#537ddd 16%,#233c86 34%,#151c4c 57%,#071327 76%,#080e1c 95%);box-shadow:0 0 55px #2b72ff3b,0 0 140px #2757ae1a,inset -45px -55px 85px #0009;transform:rotate(-24deg);animation:neo-orb-float 9s ease-in-out infinite}
+body.webcore-v5 .neo-orb-disc:before{content:"";position:absolute;inset:10% 7%;border:1px solid #c0d3ff55;border-radius:50%;transform:rotateX(65deg) rotate(-28deg);box-shadow:0 0 28px #759ffd55}
+body.webcore-v5 .neo-orb-disc:after{content:"";position:absolute;inset:26% 5%;border:2px solid #a9c2ff3b;border-radius:50%;transform:rotate(-34deg) skewY(-17deg);filter:blur(2px)}
+body.webcore-v5 .neo-orb-ring{position:absolute;inset:5%;border:1px solid #8cafff78;border-radius:50%;transform:rotate(-28deg) scaleY(.55);box-shadow:0 0 38px #729fff30;opacity:.8}
+body.webcore-v5 .neo-ring-b{inset:-1%;transform:rotate(53deg) scaleY(.66);border-color:#547ed75c}
+body.webcore-v5 .neo-orb-light{position:absolute;left:17%;top:11%;width:60%;height:50%;border-radius:50%;background:radial-gradient(circle,#91baff25,transparent 65%);filter:blur(45px)}
+body.webcore-v5 .neo-hero-side-label{position:absolute;right:0;top:55%;writing-mode:vertical-rl;letter-spacing:.25em;font-size:9px;color:#90a6c8;opacity:.8}
+body.webcore-v5 .neo-hero-bottom{width:100%;border-top:1px solid #f3f5ff32;display:flex;justify-content:space-between;align-items:center;gap:20px;padding-top:17px;font-size:10px;letter-spacing:.13em;color:#b3c1d9;font-weight:750}
+body.webcore-v5 .neo-hero-bottom a{color:#c9d7eb}
+body.webcore-v5 .neo-hero-bottom a span{color:#8cb5ff;padding-left:12px}
+@keyframes neo-orb-float{0%,100%{transform:translateY(0) rotate(-24deg)}50%{transform:translateY(-15px) rotate(-19deg)}}
+
+/* editorial transition */
+body.webcore-v5 .neo-intro{padding:40px 0;background:#e9edf3;color:#14223b}
+body.webcore-v5 .neo-intro-inner{display:grid;grid-template-columns:175px 1fr 70px;align-items:center;gap:32px}
+body.webcore-v5 .neo-mini-label{font-size:10px;font-weight:900;letter-spacing:.15em;color:#365583}
+body.webcore-v5 .neo-intro p{font:700 clamp(19px,2.35vw,29px)/1.42 Manrope,'DM Sans',sans-serif;letter-spacing:-.035em;margin:0;max-width:900px}
+body.webcore-v5 .neo-intro p strong{color:#396ee6}
+body.webcore-v5 .neo-mark{font-size:43px;color:#3468c8;text-align:right}
+
+/* shared layout */
+body.webcore-v5 .neo-section{padding:105px 0 112px;position:relative}
+body.webcore-v5 .neo-section-head{display:flex;align-items:end;justify-content:space-between;gap:52px;margin-bottom:43px}
+body.webcore-v5 .neo-section-head>div{min-width:0}
+body.webcore-v5 .neo-kicker{display:flex;align-items:center;gap:13px;font-size:11px;letter-spacing:.16em;font-weight:850;margin-bottom:24px;text-transform:uppercase}
+body.webcore-v5 .neo-index{display:inline-grid;place-items:center;width:34px;height:34px;border:1px solid currentColor;border-radius:50%;font-weight:800;letter-spacing:0;font-size:11px;flex:none}
+body.webcore-v5 .neo-section h2,.webcore-v5 .neo-marketing h2{font:850 clamp(38px,4.6vw,65px)/1.09 Manrope,'DM Sans',sans-serif;letter-spacing:-.06em;margin:0}
+body.webcore-v5 .neo-section h2 em,.webcore-v5 .neo-marketing h2 em{font-style:normal;color:#7fa8ff}
+body.webcore-v5 .neo-section-head>p{font-size:15px;line-height:1.65;margin:0 0 4px;max-width:360px}
+
+/* service cards: few words, strong typography */
+body.webcore-v5 #planos.neo-services{background:#101723!important;color:#f5f8ff!important;border-bottom:1px solid #2c4061}
+body.webcore-v5 .neo-services .neo-kicker{color:#8fb5ff}
+body.webcore-v5 .neo-services .neo-section-head>p{color:#a8b6cf}
+body.webcore-v5 .neo-plan-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+body.webcore-v5 #planos .neo-service-card{grid-column:span 2;background:#172133!important;color:#f7f9ff!important;border:1px solid #34415a!important;border-radius:4px!important;padding:30px!important;box-shadow:none!important;display:flex;flex-direction:column;min-height:344px;position:relative;transition:transform .22s,border-color .22s,background .22s}
+body.webcore-v5 #planos .neo-service-card:nth-child(4),body.webcore-v5 #planos .neo-service-card:nth-child(5){grid-column:span 3}
+body.webcore-v5 #planos .neo-service-card:hover{transform:translateY(-4px);border-color:#6d96d9!important;background:#1b2b42!important}
+body.webcore-v5 #planos .neo-service-card.selected{outline:2px solid #9ec2ff;outline-offset:0;border-color:#9ec2ff!important;background:#233754!important}
+body.webcore-v5 #planos .neo-service-card.neo-featured{background:#1c3151!important;border-color:#5673aa!important;color:white!important}
+body.webcore-v5 #planos .neo-service-card .neo-card-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:23px;font-size:10px;color:#9cafd0;letter-spacing:.14em;font-weight:900}
+body.webcore-v5 #planos .neo-service-card .neo-card-icon{font-size:21px;color:#a5c0f5;line-height:1}
+body.webcore-v5 #planos .neo-service-card h3{font:850 clamp(25px,2.65vw,35px)/1.12 Manrope,sans-serif;letter-spacing:-.045em;margin:0 0 8px!important;color:#fff!important}
+body.webcore-v5 #planos .neo-service-card h3 .title-accent{color:#92b8ff!important}
+body.webcore-v5 #planos .neo-service-card .plan-sub{font-size:14px;line-height:1.45;font-weight:750;color:#dfeaff!important;margin:0 0 10px!important}
+body.webcore-v5 #planos .neo-service-card .plan-desc{font-size:13px;line-height:1.65;color:#9facc2!important;margin:0 0 15px!important;min-height:0}
+body.webcore-v5 #planos .neo-service-card .feature-list{list-style:none;margin:0 0 20px!important;padding:0;display:grid;gap:5px}
+body.webcore-v5 #planos .neo-service-card .feature-list li{font-size:12px;line-height:1.5;margin:0!important;padding:0 0 0 18px!important;color:#c2cee0!important;position:relative}
+body.webcore-v5 #planos .neo-service-card .feature-list li:before{content:"+";position:absolute;left:0;top:0;color:#8ab3ff;font-weight:900}
+body.webcore-v5 #planos .neo-service-card .plan-foot{margin-top:auto!important;display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid #ffffff24;padding:15px 0 0!important}
+body.webcore-v5 #planos .neo-service-card .plan-foot>span{font-size:10px;color:#93a4c1!important;white-space:nowrap}
+body.webcore-v5 #planos .neo-service-card .choose-plan{font:800 11px/1.3 'DM Sans',sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:6px;background:#81acff!important;color:#071628!important;border:1px solid #82a9ec!important;border-radius:3px!important;padding:10px 12px!important;max-width:190px;white-space:normal;text-align:center;box-shadow:none!important}
+body.webcore-v5 #planos .neo-service-card .choose-plan:hover{background:#adcaff!important}
+body.webcore-v5 #planos .neo-service-card.selected .choose-plan{background:#dce8ff!important;color:#113364!important}
+body.webcore-v5 .neo-service-note{font-size:12px;color:#91a6c4;line-height:1.6;margin:24px 0 0}
+
+/* marketing: decisive cobalt band, not another card grid */
+body.webcore-v5 .neo-marketing{padding:57px 0;background:linear-gradient(115deg,#739ff4,#9bbaff 66%,#adc7fa);color:#132238;border-top:1px solid #c4d9ff}
+body.webcore-v5 .neo-marketing-inner{display:grid;grid-template-columns:minmax(0,1fr) 380px;align-items:center;gap:70px}
+body.webcore-v5 .neo-marketing .neo-kicker{margin-bottom:15px;color:#163e8e}
+body.webcore-v5 .neo-marketing .neo-index{border-color:#29569c}
+body.webcore-v5 .neo-marketing h2{font-size:clamp(32px,3.7vw,53px);line-height:1.1}
+body.webcore-v5 .neo-marketing h2 em{color:#fff;text-shadow:0 1px 0 #4768ab24}
+body.webcore-v5 .neo-marketing-text>p{max-width:660px;font-size:14px;line-height:1.68;margin:15px 0 0;color:#1c365c}
+body.webcore-v5 .neo-marketing-actions{display:grid;gap:10px;background:transparent!important;border:none!important;box-shadow:none!important;padding:0!important;color:#142338!important;border-radius:0!important}
+body.webcore-v5 .neo-marketing-actions>span{font-size:10px;letter-spacing:.18em;font-weight:900;color:#274978}
+body.webcore-v5 .neo-marketing-actions button{width:100%;border-radius:3px;text-align:left;margin:0}
+body.webcore-v5 .neo-marketing-actions .neo-subbutton{background:#ffffff49;color:#192a47;border:1px solid #5479b45c;font-size:12px;font-weight:800;padding:13px 17px;display:flex;justify-content:space-between;align-items:center}
+body.webcore-v5 .neo-marketing-actions .neo-subbutton:hover{background:#ffffffa1}
+body.webcore-v5 .neo-marketing-actions.selected .neo-button-ink{background:#224886}
+
+/* process: editorial list with numbered columns */
+body.webcore-v5 .neo-process{background:#f3f4f0;color:#142239;border-bottom:1px solid #d8e0e8}
+body.webcore-v5 .neo-process .neo-kicker{color:#3969bd}
+body.webcore-v5 .neo-process .neo-section-head>p{color:#69798f}
+body.webcore-v5 .neo-process h2 em{color:#3b70e4}
+body.webcore-v5 .neo-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid #afbed0;border-bottom:1px solid #afbed0}
+body.webcore-v5 .neo-steps article{padding:24px 22px 30px;border-right:1px solid #afbed0}
+body.webcore-v5 .neo-steps article:first-child{padding-left:0}
+body.webcore-v5 .neo-steps article:last-child{border-right:0}
+body.webcore-v5 .neo-steps article>span{font:800 40px Manrope,sans-serif;letter-spacing:-.07em;color:#4780e5}
+body.webcore-v5 .neo-steps h3{font:850 19px Manrope,sans-serif;letter-spacing:-.03em;margin:22px 0 8px;color:#16263b}
+body.webcore-v5 .neo-steps p{color:#617188;line-height:1.65;font-size:13px;margin:0}
+
+/* portfolio: reference-inspired large photographic work cards */
+body.webcore-v5 .neo-projects{background:#0b1019!important;color:#f8faff!important;border-bottom:1px solid #ffffff29}
+body.webcore-v5 .neo-projects .neo-kicker{color:#8eafff}
+body.webcore-v5 .neo-projects .neo-section-head>p{color:#aab8cd}
+body.webcore-v5 .neo-projects .pf-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+body.webcore-v5 .neo-projects .pf-card{border-radius:3px!important;border:1px solid #2e3b51!important;background:#f6f8fa!important;color:#13213a!important;box-shadow:none!important;overflow:hidden;display:flex;flex-direction:column}
+body.webcore-v5 .neo-projects .pf-stage{min-height:300px;background:#263752;overflow:hidden;position:relative}
+body.webcore-v5 .neo-projects .pf-stage-label{color:#c9d9fd}
+body.webcore-v5 .neo-projects .pf-browser{width:100%;box-shadow:0 17px 40px #050c1963}
+body.webcore-v5 .neo-projects .pf-content{padding:28px!important;display:flex;flex-direction:column;flex:1;gap:0}
+body.webcore-v5 .neo-projects .pf-meta{color:#45618c!important;font-size:10px;font-weight:850;letter-spacing:.12em}
+body.webcore-v5 .neo-projects .pf-content h3{color:#16253b!important;font:850 26px Manrope,sans-serif;letter-spacing:-.04em;margin:12px 0}
+body.webcore-v5 .neo-projects .pf-content>p{color:#57677e!important;font-size:13px;line-height:1.65;min-height:0!important}
+body.webcore-v5 .neo-projects .pf-value{font-size:12px;color:#526782!important;padding:15px 0!important;border-color:#d9e2ef}
+body.webcore-v5 .neo-projects .pf-value b{color:#182b48;font-size:10px;letter-spacing:.12em}
+body.webcore-v5 .neo-projects .pf-value div:before{color:#4177e5}
+body.webcore-v5 .neo-projects .pf-action{display:flex;justify-content:space-between;align-items:center;background:#152641!important;color:#fff!important;border-radius:3px;padding:14px 17px;margin-top:auto;font-weight:850;font-size:12px}
+body.webcore-v5 .neo-projects .pf-action:hover{background:#3667c5!important}
+body.webcore-v5 .neo-projects .pf-secondary{display:block;color:#2e5caa!important;font-size:12px}
+body.webcore-v5 .neo-projects-disclaimer{font-size:11px;color:#8497b8;margin:24px 0 0;line-height:1.6}
+
+/* quote form: generous white editorial panel */
+body.webcore-v5 .neo-contact{background:#e9edf3!important;color:#17273e!important}
+body.webcore-v5 .neo-contact-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,.82fr);gap:clamp(42px,5vw,100px);align-items:start}
+body.webcore-v5 .neo-contact .neo-kicker{color:#3665b5}
+body.webcore-v5 .neo-contact h2 em{color:#3f72dc}
+body.webcore-v5 .neo-contact-info>p{font-size:15px;line-height:1.75;color:#5f6e83;max-width:520px;margin:22px 0 25px}
+body.webcore-v5 .neo-cart{border:1px solid #cad5e4!important;background:#f9fbfd!important;color:#1b2c44!important;border-radius:3px!important;box-shadow:none!important;margin:27px 0 0;overflow:hidden}
+body.webcore-v5 .neo-cart .cart-header{background:#172338!important;color:#fff!important;border-bottom:0!important;padding:14px 17px}
+body.webcore-v5 .neo-cart .cart-header span{color:#eaf2ff!important}
+body.webcore-v5 .neo-cart .cart-line{padding:16px 17px!important;border-bottom:1px solid #dde4ed!important;gap:14px;flex-wrap:wrap}
+body.webcore-v5 .neo-cart .cart-line span{color:#6e7e96!important}
+body.webcore-v5 .neo-cart .cart-line strong{color:#253650!important}
+body.webcore-v5 .neo-cart .cart-footer{padding:15px 17px!important;color:#6c7b91!important}
+body.webcore-v5 .neo-cart .cart-footer a{color:#275bb8!important}
+body.webcore-v5 .neo-cart .preview-fold{border-color:#d7e1ee;background:#f3f7fd}
+body.webcore-v5 .neo-cart .quote-preview{color:#17263e;background:#f3f7fd;border-color:#dbe4ef}
+body.webcore-v5 .neo-direct{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:23px;font-size:13px;color:#77859b}
+body.webcore-v5 .neo-direct a{color:#2c5db3;text-decoration:underline;text-underline-offset:4px;font-weight:800}
+body.webcore-v5 #orcamento-form.neo-form{background:#fff!important;border-radius:4px!important;border:1px solid #d7e0ea!important;padding:30px 30px 28px!important;box-shadow:0 10px 46px #22334a13!important;color:#1d2e48!important}
+body.webcore-v5 .neo-form .form-title>span{font-size:10px!important;color:#376bbb!important;letter-spacing:.15em!important;font-weight:900!important}
+body.webcore-v5 .neo-form .form-title h3{font:850 25px Manrope,sans-serif!important;letter-spacing:-.045em;color:#162841!important;margin:9px 0 7px!important}
+body.webcore-v5 .neo-form .form-title p{color:#728098!important;font-size:12px!important;margin:0 0 20px!important}
+body.webcore-v5 .neo-form>label{color:#344968!important;font-size:12px;font-weight:850;margin:12px 0 6px}
+body.webcore-v5 .neo-form input:not([type=checkbox]),body.webcore-v5 .neo-form textarea{width:100%;background:#f9fafc!important;border:1px solid #d7e0eb!important;border-radius:3px!important;min-height:44px!important;padding:12px 13px!important;font-size:13px;color:#182b45!important;line-height:1.5}
+body.webcore-v5 .neo-form textarea{min-height:95px!important;resize:vertical}
+body.webcore-v5 .neo-form :is(input,textarea)::placeholder{color:#8c9aad}
+body.webcore-v5 .neo-form .delivery-options{background:#f5f8fc!important;border-color:#dde5ef!important;border-radius:3px;margin:18px 0 12px}
+body.webcore-v5 .neo-form .delivery-toggle strong{color:#253a57!important;font-size:12px}
+body.webcore-v5 .neo-form .delivery-toggle input:checked+.delivery-switch{background:#4d7ee0}
+body.webcore-v5 .neo-form .form-submit{width:100%;text-align:center;justify-content:center;font:850 13px 'DM Sans',sans-serif;margin-top:12px!important;min-height:52px;box-shadow:none!important}
+body.webcore-v5 .neo-form .privacy-note{font-size:11px;line-height:1.65;color:#8490a2;margin:15px 0 0}
+body.webcore-v5 .neo-form .privacy-note a{text-decoration:underline;color:#4273cf}
+body.webcore-v5 .neo-form #send-status{font-size:12px;line-height:1.6;color:#2865ac;overflow-wrap:anywhere}
+
+/* footer */
+body.webcore-v5 .neo-footer{background:#0a0e16;color:#dfe9fa;padding:58px 0 23px;border-top:1px solid #263852}
+body.webcore-v5 .neo-footer-main{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:60px;padding-bottom:60px}
+body.webcore-v5 .neo-footer-main p{font-size:13px;color:#98a9c3;line-height:1.8;margin-top:20px}
+body.webcore-v5 .neo-footer nav,body.webcore-v5 .neo-footer-contact{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+body.webcore-v5 .neo-footer strong{font-size:11px;letter-spacing:.15em;color:#9ab6e8;margin-bottom:9px}
+body.webcore-v5 .neo-footer a:not(.brand){font-size:13px;color:#c1cfe3}
+body.webcore-v5 .neo-footer a:not(.brand):hover{color:white}
+body.webcore-v5 .neo-footer-bottom{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #25344a;gap:20px;padding-top:18px;color:#8597b3;font-size:9px;letter-spacing:.07em}
+body.webcore-v5 .neo-footer-bottom a{font-size:9px!important;color:#aab9d0!important}
+
+/* medium / tablet */
+@media(max-width:1180px){
+ body.webcore-v5 .neo-hero h1{font-size:clamp(52px,8vw,93px)}
+ body.webcore-v5 .neo-hero-orb{right:-20%;top:18%;width:75vw}
+ body.webcore-v5 #planos .neo-service-card{padding:24px!important}
+ body.webcore-v5 .neo-marketing-inner{grid-template-columns:1fr 340px;gap:35px}
+}
+@media(max-width:960px){
+ body.webcore-v5 .neo-container{width:min(var(--neo-width),calc(100% - 52px))}
+ body.webcore-v5 .neo-header-cta{padding:11px 12px}
+ body.webcore-v5 .neo-links{gap:15px}
+ body.webcore-v5 .neo-hero-inner{min-height:660px;padding:85px 0 26px}
+ body.webcore-v5 .neo-hero{min-height:660px}
+ body.webcore-v5 .neo-hero-orb{right:-32%;opacity:.65}
+ body.webcore-v5 .neo-section{padding:76px 0}
+ body.webcore-v5 .neo-plan-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body.webcore-v5 #planos .neo-service-card:nth-child(n){grid-column:span 1}
+ body.webcore-v5 #planos .neo-service-card:last-child{grid-column:span 2}
+ body.webcore-v5 .neo-marketing-inner{grid-template-columns:1fr}
+ body.webcore-v5 .neo-marketing-actions{max-width:440px}
+ body.webcore-v5 .neo-contact-grid{grid-template-columns:1fr 1fr;gap:28px}
+ body.webcore-v5 .neo-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body.webcore-v5 .neo-steps article:nth-child(2){border-right:0}
+ body.webcore-v5 .neo-steps article:nth-child(-n+2){border-bottom:1px solid #afbed0}
+ body.webcore-v5 .neo-steps article:nth-child(3){padding-left:0}
+}
+@media(max-width:720px){
+ html{scroll-padding-top:68px}
+ body.webcore-v5 .neo-container{width:calc(100% - 36px)}
+ body.webcore-v5 .neo-nav{height:66px;gap:11px}
+ body.webcore-v5 .neo-brand{font-size:22px;gap:8px}
+ body.webcore-v5 .neo-brand .brand-mark{width:35px;height:35px;padding:5px}
+ body.webcore-v5 .neo-header-cta{margin-left:auto;font-size:11px;padding:10px 12px;gap:8px}
+ body.webcore-v5 .neo-header-cta .cart-count{width:16px;height:16px}
+ body.webcore-v5 .neo-menu-toggle{display:flex}
+ body.webcore-v5 .neo-links{display:none;position:absolute;top:65px;left:0;right:0;background:#0b121eee;padding:20px 18px 23px;border-bottom:1px solid #314b70;box-shadow:0 18px 35px #01071470;flex-direction:column;gap:17px;align-items:stretch}
+ body.webcore-v5 .neo-links.open{display:flex}
+ body.webcore-v5 .neo-links a{font-size:14px;padding:9px 4px;border-bottom:1px solid #ffffff18}
+ body.webcore-v5 .neo-hero{min-height:680px}
+ body.webcore-v5 .neo-hero-inner{min-height:680px;padding:83px 0 24px}
+ body.webcore-v5 .neo-eyebrow{font-size:9px;gap:9px;line-height:1.5;flex-wrap:wrap;margin-bottom:29px}
+ body.webcore-v5 .neo-eyebrow-line{display:none}
+ body.webcore-v5 .neo-hero h1{font-size:clamp(46px,10.7vw,78px);letter-spacing:-.075em;line-height:1.05;text-wrap:initial}
+ body.webcore-v5 .neo-hero-lead{max-width:460px;margin:25px 0 22px;font-size:14px;line-height:1.72}
+ body.webcore-v5 .neo-hero-orb{width:97vw;top:29%;right:-46%;opacity:.36;filter:blur(3px)}
+ body.webcore-v5 .neo-hero-actions{gap:17px}
+ body.webcore-v5 .neo-hero-side-label{display:none}
+ body.webcore-v5 .neo-hero-bottom{font-size:9px;letter-spacing:.05em;gap:6px;flex-wrap:wrap}
+ body.webcore-v5 .neo-hero-bottom>span:nth-child(2){display:none}
+ body.webcore-v5 .neo-intro{padding:32px 0}
+ body.webcore-v5 .neo-intro-inner{grid-template-columns:1fr auto;gap:15px}
+ body.webcore-v5 .neo-mini-label{grid-column:1/-1}
+ body.webcore-v5 .neo-intro p{font-size:20px;line-height:1.4}
+ body.webcore-v5 .neo-mark{font-size:30px}
+ body.webcore-v5 .neo-section{padding:55px 0 60px}
+ body.webcore-v5 .neo-section-head{display:block;margin-bottom:28px}
+ body.webcore-v5 .neo-section-head>p{margin-top:17px;max-width:580px;font-size:13px;line-height:1.65}
+ body.webcore-v5 .neo-section h2{font-size:clamp(37px,8vw,51px);line-height:1.12;letter-spacing:-.055em}
+ body.webcore-v5 .neo-kicker{font-size:10px;margin-bottom:18px}
+ body.webcore-v5 .neo-plan-grid{grid-template-columns:1fr;gap:12px}
+ body.webcore-v5 #planos .neo-service-card:nth-child(n){grid-column:1/-1;min-height:0;padding:24px!important}
+ body.webcore-v5 #planos .neo-service-card .neo-card-top{margin-bottom:14px}
+ body.webcore-v5 #planos .neo-service-card .plan-desc{margin-bottom:10px!important}
+ body.webcore-v5 #planos .neo-service-card .plan-foot{margin-top:15px!important}
+ body.webcore-v5 #planos .neo-service-card h3{font-size:29px}
+ body.webcore-v5 .neo-marketing{padding:45px 0}
+ body.webcore-v5 .neo-marketing h2{font-size:clamp(35px,8vw,47px)}
+ body.webcore-v5 .neo-marketing-actions{max-width:100%;margin-top:14px}
+ body.webcore-v5 .neo-steps{grid-template-columns:1fr}
+ body.webcore-v5 .neo-steps article:nth-child(n){padding:20px 4px!important;border-right:0;border-bottom:1px solid #afbed0}
+ body.webcore-v5 .neo-steps article:last-child{border-bottom:0}
+ body.webcore-v5 .neo-steps article>span{font-size:30px}
+ body.webcore-v5 .neo-steps h3{margin:8px 0 4px}
+ body.webcore-v5 .neo-projects .pf-grid{grid-template-columns:1fr;gap:17px}
+ body.webcore-v5 .neo-projects .pf-stage{min-height:245px}
+ body.webcore-v5 .neo-projects .pf-content{padding:20px!important}
+ body.webcore-v5 .neo-contact-grid{grid-template-columns:1fr;gap:27px}
+ body.webcore-v5 .neo-contact-info>p{font-size:14px;margin:16px 0 20px}
+ body.webcore-v5 .neo-contact .neo-cart{margin-top:20px}
+ body.webcore-v5 #orcamento-form.neo-form{padding:22px 19px!important}
+ body.webcore-v5 .neo-footer{padding:44px 0 20px}
+ body.webcore-v5 .neo-footer-main{grid-template-columns:1fr 1fr;gap:35px 25px;padding-bottom:40px}
+ body.webcore-v5 .neo-footer-main>div:first-child{grid-column:1/-1}
+ body.webcore-v5 .neo-footer-bottom{flex-wrap:wrap}
+ body.webcore-v5 .neo-footer-bottom>span:last-child{display:none}
+}
+@media(max-width:390px){
+ body.webcore-v5 .neo-header-cta{font-size:0;min-width:41px;padding:10px;gap:0}
+ body.webcore-v5 .neo-header-cta>span:first-child{font-size:16px}
+ body.webcore-v5 .neo-header-cta .cart-count{font-size:9px;margin-left:5px}
+ body.webcore-v5 .neo-hero h1{font-size:clamp(41px,11vw,47px)}
+ body.webcore-v5 .neo-hero{min-height:645px}
+ body.webcore-v5 .neo-hero-inner{min-height:645px}
+ body.webcore-v5 #planos .neo-service-card .plan-foot{flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ body.webcore-v5 .neo-orb-disc{animation:none}
+ body.webcore-v5 *{transition:none!important}
+}
