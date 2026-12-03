@@ -1120,3 +1120,48 @@ body #marketing .growth-option button:hover{background:#32588a}
 
 /* WebCore Corporate — brand tokens, not portfolio-client brand colors */
 :root{--wc-primary:#152238;--wc-primary-strong:#101827;--wc-accent:#4479e8;--wc-accent-soft:#83a8ff;--wc-surface:#f5f7fb}
+
+/* WEBCORE CORPORATE V2 — navy-first, applied after legacy visual overrides */
+body.visual-compact{background:#f5f7fb;color:#273244}
+body.visual-compact .topbar{background:#101827!important;border-bottom:1px solid #283954!important;box-shadow:0 12px 25px #10182720!important}
+body.visual-compact .topbar .brand{color:#fff!important}
+body.visual-compact .topbar .brand-mark,body.visual-compact .footer .brand-mark,body.visual-compact .wc-footer .brand-mark{background:#4479e8!important;color:#fff!important;border:1px solid #6d9aff!important}
+body.visual-compact .brand-dot{color:#83a8ff!important}
+body.visual-compact .site-nav,body.visual-compact .site-nav a{color:#c6d5ef!important}
+body.visual-compact .site-nav a:hover{color:#fff!important}
+body.visual-compact .menu-toggle{border-color:#ffffff42!important}
+body.visual-compact .menu-toggle span{background:#fff!important}
+body.visual-compact .nav-quote{background:#4479e8!important;color:#fff!important;border:1px solid #6b96e9!important}
+body.visual-compact .nav-quote:hover{background:#346cd9!important}
+body.visual-compact .cart-count{background:#edf3ff!important;color:#162b48!important}
+body.visual-compact .hero{background:radial-gradient(ellipse at 76% 30%,#305b9e55,transparent 53%),linear-gradient(135deg,#101827 3%,#162541 67%,#1d3455)!important;color:#fff!important}
+body.visual-compact .hero h1{color:#fff!important}
+body.visual-compact .hero h1 span{color:#9dbaff!important}
+body.visual-compact .hero-copy>p,body.visual-compact .hero-trust{color:#bdcae1!important}
+body.visual-compact .hero .eyebrow,body.visual-compact .hero .kicker,body.visual-compact .hero .v2-intro{color:#a7c0ff!important}
+body.visual-compact .hero .pulse-dot{background:#83a8ff!important;box-shadow:0 0 0 5px #83a8ff22!important}
+body.visual-compact .hero .btn-primary{background:#4479e8!important;color:#fff!important;border-color:#6892e9!important}
+body.visual-compact .hero .btn-outline{background:#ffffff12!important;border-color:#ffffff55!important;color:#e7efff!important}
+body.visual-compact .hero .hero-marketing-link{color:#bcd2ff!important}
+body.visual-compact .hero-bottom{color:#bed0ef!important}
+body.visual-compact .v2-about,body.visual-compact .about-section{background:#f1f4fa!important;color:#1d2e48!important}
+body.visual-compact #planos{background:#f5f7fb!important;border-color:#d6e0ef!important}
+body.visual-compact #planos .plan-card{border-color:#d4deef!important;border-top-color:#7199ee!important}
+body.visual-compact #planos .plan-featured{background:#152741!important;color:#fff!important;border-color:#344c73!important;border-top-color:#83a8ff!important}
+body.visual-compact #planos .featured-tag{background:#83a8ff!important;color:#162841!important}
+body.visual-compact #planos .plan-card .choose-plan{background:#162b48!important;color:#fff!important}
+body.visual-compact #planos .plan-featured .choose-plan{background:#83a8ff!important;color:#142641!important}
+body.visual-compact #planos .plan-card .choose-plan[aria-pressed=true]{background:#4479e8!important;color:#fff!important}
+body.visual-compact #marketing .growth-panel{background:#14243e!important;color:#fff!important}
+body.visual-compact #marketing .growth-intro .kicker,body.visual-compact #marketing .growth-intro h2 span,body.visual-compact #marketing .growth-tags{color:#9dbaff!important}
+body.visual-compact #marketing .growth-combo{background:#e6eeff!important;border-color:#9bb7ed!important}
+body.visual-compact #marketing .growth-option button{background:#1b3556!important;color:#fff!important}
+body.visual-compact #marketing .growth-option button:hover{background:#4479e8!important}
+body.visual-compact .wc-footer{background:#101827!important;color:#f5f7fb!important}
+body.visual-compact .wc-footer-action{border-color:#83a8ff!important;color:#bcd0ff!important}
+body.visual-compact .wc-footer-action:hover{background:#4479e8!important;color:#fff!important}
+body.visual-compact .wc-footer-nav a:hover,body.visual-compact .wc-footer-bottom a:hover{color:#a8c1ff!important}
+body.visual-compact .pf-action{background:#192f50!important;color:#fff!important}
+body.visual-compact .pf-action:hover{background:#4479e8!important}
+body.visual-compact .pf-content h3,body.visual-compact .pf-value b{color:#162b48!important}
+@media(max-width:760px){body.visual-compact .site-nav{background:#101827!important;color:#f5f7fb!important}}
