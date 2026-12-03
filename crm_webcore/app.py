@@ -140,7 +140,7 @@ def normalize_phone(s):
 
 app = FastAPI(title="WebCore CRM", docs_url=None, redoc_url=None)
 secret = os.getenv("SESSION_SECRET") or secrets.token_hex(32)
-app.add_middleware(SessionMiddleware, secret_key=secret, https_only=os.getenv("COOKIE_SECURE", "false").lower() == "true", same_site="lax", max_age=86400)
+# SessionMiddleware is installed LAST, so it wraps the authentication gate.
 app.mount("/assets", StaticFiles(directory=os.path.join(ROOT, "assets")), name="assets")
 
 
@@ -204,7 +204,7 @@ def flash(message, path):
 
 def shell(req, title, inner, current="", public=False):
     top = '<span class="mark">W</span><span class="brandname">webcore <small>CRM</small></span>'
-    items = [("Painel", "/", "dashboard"), ("Leads", "/leads", "leads"), ("Reuniões", "/meetings", "meetings"), ("Templates", "/templates", "templates"), ("Equipe", "/team", "team")]
+    items = [("Painel", "/", "dashboard"), ("Leads", "/leads", "leads"), ("Reuniões", "/meetings", "meetings"), ("Templates", "/templates", "templates"), ("Equipe", "/team", "team"), ("Minha conta", "/account", "account")]
     navigation = "".join('<a href="' + url + '" class="' + ("active" if key == current else "") + '">' + name + "</a>" for name, url, key in items)
     nav = "" if public else '<aside class="sidebar"><div class="sidebrand">' + top + '</div><nav>' + navigation + '</nav><form method="post" action="/logout">' + csrf_field(req) + '<button class="logout">Sair</button></form></aside>'
     msg = req.query_params.get("notice", "")
@@ -599,3 +599,31 @@ async def whatsapp_receive(req: Request):
                         msg.status = s.get("status", "unknown")[:25]
         db.commit()
     return {"ok": True}
+
+
+@app.get("/account")
+def account_form(req: Request):
+    with DB() as db:
+        u = user_of(req, db)
+        inner = header("Minha conta", "Altere sua senha de acesso ao CRM.")
+        inner += '<section class="panel" style="max-width:540px"><h2>Segurança</h2><p>Login: ' + esc(u.email) + '</p><form method="post" action="/account">' + csrf_field(req) + '<label>Senha atual<input name="current" type="password" required></label><label>Nova senha (mínimo 12 caracteres)<input name="new_password" type="password" minlength="12" required></label><button class="primary">Alterar senha</button></form></section>'
+        return shell(req, "Minha conta", inner, "account")
+
+
+@app.post("/account")
+def account_change(req: Request, current: str = Form(...), new_password: str = Form(...), csrf_token: str = Form("", alias="csrf")):
+    check_csrf(req, csrf_token)
+    if len(new_password) < 12:
+        raise HTTPException(400, "A nova senha deve ter ao menos 12 caracteres")
+    with DB() as db:
+        u = user_of(req, db)
+        if not verify_password(current, u.password_hash):
+            return flash("Senha atual incorreta.", "/account")
+        u.password_hash = password_hash(new_password)
+        db.commit()
+        return flash("Senha alterada. Remova a senha de bootstrap das variáveis da Railway após confirmar o acesso.", "/account")
+
+
+# Outermost middleware, installed after gate: populates request.session
+# before the authentication middleware reads it.
+app.add_middleware(SessionMiddleware, secret_key=secret, https_only=os.getenv("COOKIE_SECURE", "false").lower() == "true", same_site="lax", max_age=86400)
