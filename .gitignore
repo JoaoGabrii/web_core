@@ -3,3 +3,12 @@
 __pycache__/
 .venv/
 *.pyc
+
+# WebCore CRM local (nunca enviar mensagens, tokens ou bancos para o GitHub)
+*.sqlite3
+*.sqlite3-journal
+*.sqlite3-wal
+*.sqlite3-shm
+crm_webcore/.local/
+crm_webcore/.venv/
+crm_webcore/cloud_relay/.wrangler/
