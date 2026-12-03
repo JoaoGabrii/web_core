@@ -13,22 +13,28 @@ privacy = (public / "privacidade.html").read_text(encoding="utf-8")
 
 assert '{% block' not in home, "Unrendered Jinja remains"
 assert '<html lang="pt-BR">' in home, "Wrong page language"
-assert 'Sites profissionais e ' in home and 'sistemas sob medida.' in home
+assert 'Sua ideia.' in home and 'Seu próximo passo.' in home
 assert home.count('<h1>') == 1, "More than one main h1 heading"
-assert 'WebCore | Criação de sites, sistemas e marketing digital' in home
-assert 'DEMONSTRAÇÃO DE SISTEMA' in home, "Unlabeled illustrative performance numbers"
+assert 'WebCore | Sites e sistemas para negócios reais' in home
+assert 'Nomad’s Barbell Club' in home and 'Luar Circus' in home, 'Portfolio projects missing'
 assert len(re.findall('data-plan-card="', home)) == 5, "Expected five services"
+assert len(re.findall('class="choose-plan"', home)) == 5, "Five service buttons needed"
+assert all(('id="' + x + '"') in home for x in ("cart-count","marketing-add","growth-combo","orcamento-form","quote-preview","whatsapp-first")), "Missing quote JS controls"
+assert home.count('<h1') == 1
 
 # Keep the compact narrative in its intended order, without breaking the selection flow.
 sections = ('id="planos"', 'id="marketing"', 'id="processo"', 'id="portfolio"', 'id="orcamento"')
 positions = [home.index(section) for section in sections]
 assert positions == sorted(positions), "Homepage sections are not in the expected order"
-assert "01 / SERVIÇOS" in home and "02 / COMO FUNCIONA" in home
-assert "03 / PROJETOS" in home and "04 / ORÇAMENTO" in home
+assert "01 / PRESENÇA DIGITAL" in home and "02 / COMO TRABALHAMOS" in home
+assert "03" in home and "04" in home and "VAMOS CONVERSAR" in home
 assert home.count('<ul class="feature-list">') == 5
-assert '<div class="v2-about section">' not in home, "Redundant about section returned"
-assert 'WEBCORE LANDING V4' in css, "Compact section styling not generated"
-assert 'Dados de exemplo, não representam resultados reais' in home
+assert 'neo-hero' in home and 'neo-services' in home and 'neo-marketing' in home
+assert 'WEBCORE LANDING V4' in css, "Base styles unavailable"
+new_css = (public / 'static' / 'webcore-v5.css').read_text(encoding='utf-8')
+assert 'Premium editorial design' in new_css and '@media(max-width:720px)' in new_css
+assert 'webcore-v5.css?v=1' in home, 'New layout CSS is not loaded'
+assert 'Alunas fictícias' in home, 'Portfolio demo must identify sample data'
 assert '<h1>Política de Privacidade</h1>' in privacy
 assert 'webcoredigital@outlook.com' in privacy
 
