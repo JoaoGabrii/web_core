@@ -76,3 +76,19 @@ hr{border:0;border-top:1px solid #e6ecf3;margin:26px 0}
 .login small{display:block;margin-top:20px;color:#9eabbb}
 @media(max-width:1120px){.stats{grid-template-columns:repeat(2,1fr)}.twocol{grid-template-columns:1fr}}
 @media(max-width:700px){.app{display:block}.sidebar{position:relative;height:auto;min-height:0;width:100%;padding:12px}.sidebrand{padding:5px 8px 10px}.sidebar nav{display:flex;overflow:auto;gap:5px}.sidebar nav a{padding:10px;white-space:nowrap}.sidebar form{display:none}.content{width:100%;padding:20px 12px}.head{align-items:flex-start;flex-direction:column}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat{padding:15px}.stat strong{font-size:28px}.panel{padding:16px}.login{padding:24px}th,td{padding:10px 7px}}
+
+/* WebCore Orbital — visual identity shared with public site */
+.sidebar .sidebrand{gap:9px;padding-top:4px;min-height:92px}
+.sidebar .wc-logo-symbol{width:52px;height:52px;flex:0 0 52px;object-fit:contain;background:transparent;border:none;filter:drop-shadow(0 0 9px #4479e85c)}
+.sidebar .brandname{font-family:Manrope,'DM Sans',sans-serif;letter-spacing:-.045em;font-size:21px;line-height:1.1;white-space:nowrap}
+.sidebar .brandname small{letter-spacing:0;font-size:11px}
+.login .logo{display:flex;gap:14px;align-items:center}
+.login .wc-login-symbol{width:74px;height:74px;object-fit:contain;flex:0 0 74px;background:transparent;border:none;filter:drop-shadow(0 0 8px #5b8df944)}
+.login .logo>span{font-size:clamp(23px,4vw,31px);letter-spacing:-.06em}
+.login .logo>span b{font-size:14px;letter-spacing:0}
+@media(max-width:700px){
+ .sidebar .sidebrand{min-height:58px;padding:0 8px 9px;gap:8px}
+ .sidebar .wc-logo-symbol{height:40px;width:40px;flex-basis:40px}
+ .sidebar .brandname{font-size:19px}
+ .login .wc-login-symbol{height:58px;width:58px;flex-basis:58px}
+}
