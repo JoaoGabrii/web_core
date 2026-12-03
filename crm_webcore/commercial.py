@@ -55,6 +55,9 @@ def install(app, dbmaker, base, Lead, Message, Appointment, Template, Event, Use
         lead_id = Column(Integer, ForeignKey("wc_leads.id"), unique=True, nullable=False)
         last_read_at = Column(DateTime, default=datetime.utcnow)
 
+    # Export mapped classes for inspection, tests and future extensions.
+    globals().update(Service=Service, Deal=Deal, MeetingInfo=MeetingInfo, LeadRead=LeadRead)
+
     def money(cents):
         amount = Decimal(int(cents or 0)) / 100
         return "R$ " + f"{amount:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
