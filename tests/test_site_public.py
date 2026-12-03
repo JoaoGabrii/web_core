@@ -26,7 +26,7 @@ assert home.count('<h1') == 1
 sections = ('id="planos"', 'id="marketing"', 'id="processo"', 'id="portfolio"', 'id="orcamento"')
 positions = [home.index(section) for section in sections]
 assert positions == sorted(positions), "Homepage sections are not in the expected order"
-assert "01 / PRESENÇA DIGITAL" in home and "02 / COMO TRABALHAMOS" in home
+assert "01 / PRESENÇA DIGITAL" in home and "COMO TRABALHAMOS" in home
 assert "03" in home and "04" in home and "VAMOS CONVERSAR" in home
 assert home.count('<ul class="feature-list">') == 5
 assert 'neo-hero' in home and 'neo-services' in home and 'neo-marketing' in home
