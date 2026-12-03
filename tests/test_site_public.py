@@ -21,6 +21,15 @@ assert len(re.findall('data-plan-card="', home)) == 5, "Expected five services"
 assert len(re.findall('class="choose-plan"', home)) == 5, "Five service buttons needed"
 assert all(('id="' + x + '"') in home for x in ("cart-count","marketing-add","growth-combo","orcamento-form","quote-preview","whatsapp-first")), "Missing quote JS controls"
 assert home.count('<h1') == 1
+# Approved orbital identity: transparent site asset, both lockups and browser tab.
+assert 'webcore-orbit.webp?v=official-1' in home
+assert home.count('brand-orbit') == 2
+assert 'wc-monogram' not in home
+assert 'favicon.svg?v=orbital-1' in home
+assert (public / "static" / "webcore-orbit.webp").stat().st_size > 500
+assert (public / "static" / "webcore-orbit.svg").stat().st_size > 1000
+assert (public / "static" / "favicon.svg").stat().st_size > 1000
+
 
 # Keep the compact narrative in its intended order, without breaking the selection flow.
 sections = ('id="planos"', 'id="marketing"', 'id="processo"', 'id="portfolio"', 'id="orcamento"')
@@ -34,7 +43,7 @@ assert 'WEBCORE LANDING V4' in css, "Base styles unavailable"
 new_css = (public / 'static' / 'webcore-v5.css').read_text(encoding='utf-8')
 assert 'Premium editorial design' in new_css and '@media(max-width:720px)' in new_css and '@media(max-width:900px)' in new_css
 assert 'WEBCORE V5.1' in new_css and 'max-height:790px' in new_css, 'Notebook fit styles missing'
-assert 'webcore-v5.css?v=4' in home, 'New layout CSS is not loaded'
+assert 'webcore-v5.css?v=orbital-1' in home, 'New layout CSS is not loaded'
 assert 'Alunas fictícias' in home, 'Portfolio demo must identify sample data'
 assert '<h1>Política de Privacidade</h1>' in privacy
 assert 'webcoredigital@outlook.com' in privacy
