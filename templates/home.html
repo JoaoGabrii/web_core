@@ -124,22 +124,22 @@
     var email=document.getElementById('email').disabled?'':document.getElementById('email').value.trim();
     var details=document.getElementById('message').value.trim();
     var plans={
-      'Simples':{title:'Plano Start',desc:'Landing page profissional, responsiva e com chamadas diretas para contato.',ask:'Quero apresentar meu negócio de forma profissional e começar a receber contatos.'},
-      'Intermediário':{title:'Plano Intermediário',desc:'Landing page + painel para gerenciar imagens, textos e conteúdos.',ask:'Quero autonomia para atualizar o site sem depender de alterações no código.'},
-      'Pro':{title:'Plano Pro',desc:'Landing page + gestão de conteúdo + banco de dados e cadastro de clientes ou alunos.',ask:'Preciso organizar cadastros e informações com segurança e praticidade.'},
-      'Ultimate':{title:'Plano Ultimate',desc:'Landing page + gestão de conteúdo + painel administrativo com usuários, permissões e perfis.',ask:'Quero uma solução de gestão completa, com níveis de acesso para minha equipe.'},
-      'Ultimate + CRM':{title:'Plano Ultimate + CRM',desc:'Site, painel administrativo com perfis e permissões + CRM para organizar leads e atendimentos.',ask:'Quero integrar minha operação comercial ao sistema, com funil de oportunidades e acompanhamento dos contatos.'}
+      'Simples':{title:'Plano Start',desc:'Página única para apresentar a empresa, os serviços e os canais de contato.',ask:'Preciso de uma presença digital profissional e fácil de acessar pelo celular.'},
+      'Intermediário':{title:'Plano Intermediário',desc:'Site com painel administrativo para atualizar textos e imagens.',ask:'Preciso atualizar o conteúdo com autonomia, sem solicitar cada alteração ao desenvolvedor.'},
+      'Pro':{title:'Plano Pro',desc:'Site com painel e banco de dados para cadastrar e consultar informações.',ask:'Quero organizar os cadastros e os registros da minha empresa.'},
+      'Ultimate':{title:'Plano Ultimate',desc:'Sistema com banco de dados, usuários e permissões por perfil.',ask:'Preciso de diferentes tipos de acesso para minha equipe.'},
+      'Ultimate + CRM':{title:'Plano Ultimate + CRM',desc:'Sistema com gestão de clientes, histórico de contatos e funil de negociações.',ask:'Quero acompanhar clientes e oportunidades em um único painel.'}
     };
     var plan=chosenPlan?(plans[chosenPlan]||{title:'Plano '+chosenPlan,desc:'Solução personalizada.',ask:'Quero saber mais sobre este plano.'}):null;
-    var intro=plan&&hasMarketing?'Quero uma proposta integrada para desenvolver minha solução digital e atrair mais clientes.':hasMarketing?'Tenho interesse em contratar marketing digital mensal para atrair clientes e gerar oportunidades.':!plan?'Gostaria de solicitar um orçamento personalizado, sem selecionar um plano específico.':plan.title==='Plano Start'?'Quero começar com uma presença digital profissional.':plan.title==='Plano Intermediário'?'Quero um site profissional que eu consiga atualizar com autonomia.':plan.title==='Plano Pro'?'Preciso de um site com recursos de cadastro e gestão de informações.':plan.title==='Plano Ultimate'?'Procuro uma plataforma profissional com gestão e controle de acessos.':'Quero uma solução completa de gestão comercial e relacionamento com clientes.';
-    var lines=['Olá, equipe WebCore! \u{1F44B}','',intro,''];
-    if(!plan&&!hasMarketing){lines.push('*Plano:* Não selecionado — solicitação de orçamento personalizado.','');}
-    if(plan){lines.push('\u{1F6D2} *Solução escolhida*','• '+plan.title,'• '+plan.desc,'','\u{1F3AF} *Meu objetivo*',plan.ask,'');}
-    if(hasMarketing){lines.push('\u{1F4E3} *Marketing digital mensal*','• Quero conversar sobre divulgação, campanhas e captação de leads.','• Gostaria de entender o acompanhamento mensal, os serviços incluídos e o investimento em anúncios.','');}
-    lines.push('\u{1F464} *Dados para contato*','• Nome: '+(name||'A preencher'),'• WhatsApp: '+(contact||'A preencher'));
-    if(email)lines.push('• E-mail: '+email);
-    if(details)lines.push('','\u{1F4AC} *Detalhes do meu projeto*',details);
-    lines.push('','Podemos conversar sobre escopo, valores e próximos passos? Obrigado!');
+    var intro=plan&&hasMarketing?'Gostaria de uma proposta que inclua desenvolvimento e gestão de anúncios.':hasMarketing?'Tenho interesse no serviço mensal de gestão de anúncios.':!plan?'Gostaria de receber uma proposta personalizada para a minha empresa.':plan.title==='Plano Start'?'Preciso de uma página profissional para a minha empresa.':plan.title==='Plano Intermediário'?'Preciso de um site que permita atualizar textos e imagens.':plan.title==='Plano Pro'?'Preciso de um site com cadastros e consultas de informações.':plan.title==='Plano Ultimate'?'Preciso de um sistema com diferentes níveis de acesso.':'Preciso de um sistema para acompanhar clientes e negociações.';
+    var lines=['Olá! Gostaria de solicitar um orçamento à WebCore.','',intro,''];
+    if(!plan&&!hasMarketing){lines.push('*Tipo de projeto:* A definir conforme as necessidades da empresa.','');}
+    if(plan){lines.push('*Solução de interesse:* '+plan.title,plan.desc,'','*Objetivo:* '+plan.ask,'');}
+    if(hasMarketing){lines.push('*Gestão mensal de anúncios:* Solicito informações sobre os serviços incluídos, o investimento na gestão e a verba destinada aos anúncios.','');}
+    lines.push('*Dados para contato*','Nome: '+(name||'A preencher'),'WhatsApp: '+(contact||'A preencher'));
+    if(email)lines.push('E-mail: '+email);
+    if(details)lines.push('','*Detalhes do projeto*',details);
+    lines.push('','Gostaria de conversar sobre as funcionalidades, os valores e os prazos. Obrigado!');
     return lines.join('\n');
   }
   function refreshPreview(){
@@ -158,7 +158,7 @@
     marketingButton.innerHTML=hasMarketing?'Marketing adicionado <span>✓</span>':'Adicionar marketing ao orçamento <span>＋</span>';
     document.querySelector('.marketing-offer').classList.toggle('selected',hasMarketing);
     comboButton.setAttribute('aria-pressed',String(chosenPlan==='Simples'&&hasMarketing));
-    comboButton.innerHTML=chosenPlan==='Simples'&&hasMarketing?'Start + Marketing selecionado <span>✓</span>':'Quero site + marketing <span>↗</span>';
+    comboButton.innerHTML=chosenPlan==='Simples'&&hasMarketing?'Start + Marketing selecionados <span>✓</span>':'Solicitar site + marketing <span>↗</span>';
     document.querySelector('#cart-plan strong').textContent=chosenPlan?'Plano '+(chosenPlan==='Simples'?'Start':chosenPlan):'Nenhum selecionado';
     document.querySelector('#cart-marketing strong').textContent=hasMarketing?'Incluído · serviço mensal':'Não adicionado';
     var count=(chosenPlan?1:0)+(hasMarketing?1:0);
@@ -177,7 +177,7 @@
   var form=document.getElementById('orcamento-form'), sendButton=form.querySelector('.form-submit'), emailField=document.getElementById('email'), status=document.getElementById('send-status');
   var emailToggle=document.getElementById('email-toggle'), emailOptions=document.getElementById('email-options');
   function channel(){return emailToggle.checked?'both':'wa';}
-  function syncDelivery(){emailOptions.hidden=!emailToggle.checked;emailField.disabled=!emailToggle.checked;emailField.required=emailToggle.checked;sendButton.textContent='Enviar orçamento pelo WhatsApp ↗';status.textContent='';refreshPreview();}
+  function syncDelivery(){emailOptions.hidden=!emailToggle.checked;emailField.disabled=!emailToggle.checked;emailField.required=emailToggle.checked;sendButton.textContent='Continuar pelo WhatsApp ↗';status.textContent='';refreshPreview();}
   emailToggle.addEventListener('change',syncDelivery);syncDelivery();
   form.addEventListener('submit',async function(e){
     e.preventDefault();
@@ -191,7 +191,7 @@
   });
   ['name','contact','email','message'].forEach(function(id){document.getElementById(id).addEventListener('input',function(){this.setCustomValidity('');refreshPreview();});});
   var fastLink=document.getElementById('whatsapp-first');
-  fastLink.addEventListener('click',function(){var msg='Olá! Gostaria de conversar sobre '+(chosenPlan?'o plano '+(chosenPlan==='Simples'?'Start':chosenPlan):'soluções digitais')+(hasMarketing?' com marketing digital mensal':'')+'. Podemos fazer um orçamento?';fastLink.href='https://wa.me/5518997463778?text='+encodeURIComponent(msg);});
+  fastLink.addEventListener('click',function(){var msg='Olá! Gostaria de solicitar um orçamento para '+(chosenPlan?'o plano '+(chosenPlan==='Simples'?'Start':chosenPlan):'um projeto digital')+(hasMarketing?' com gestão de anúncios':'')+'. Poderíamos conversar sobre as opções?';fastLink.href='https://wa.me/5518997463778?text='+encodeURIComponent(msg);});
   update();
 })();
 </script>
