@@ -203,13 +203,13 @@ def flash(message, path):
 
 
 def shell(req, title, inner, current="", public=False):
-    top = '<span class="mark">W</span><span class="brandname">webcore <small>CRM</small></span>'
+    top = '<img class="wc-logo-symbol" src="/assets/webcore-orbit.webp?v=official-1" width="52" height="52" alt="" decoding="async"><span class="brandname">webcore <small>CRM</small></span>'
     items = [("Métricas", "/metricas", "metrics"), ("Inbox", "/inbox", "inbox"), ("Funil", "/funil", "kanban"), ("Leads", "/leads", "leads"), ("Propostas", "/negocios", "deals"), ("Serviços", "/servicos", "services"), ("Reuniões", "/agenda", "meetings"), ("Templates", "/templates", "templates"), ("Equipe", "/team", "team"), ("Minha conta", "/account", "account")]
     navigation = "".join('<a href="' + url + '" class="' + ("active" if key == current else "") + '">' + name + "</a>" for name, url, key in items)
     nav = "" if public else '<aside class="sidebar"><div class="sidebrand">' + top + '</div><nav>' + navigation + '</nav><form method="post" action="/logout">' + csrf_field(req) + '<button class="logout">Sair</button></form></aside>'
     msg = req.query_params.get("notice", "")
     notice = ('<div class="notice">' + esc(msg) + '</div>') if msg else ""
-    return HTMLResponse('<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>' + esc(title) + ' — WebCore CRM</title><link rel="stylesheet" href="/assets/site.css"></head><body><div class="app">' + nav + '<main class="' + ("public" if public else "content") + '">' + notice + inner + '</main></div></body></html>')
+    return HTMLResponse('<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>' + esc(title) + ' — WebCore CRM</title><link rel="icon" type="image/svg+xml" href="/assets/webcore-orbit.svg?v=official-1"><link rel="icon" type="image/webp" href="/assets/webcore-orbit.webp?v=official-1"><link rel="stylesheet" href="/assets/site.css?v=brand-1"></head><body><div class="app">' + nav + '<main class="' + ("public" if public else "content") + '">' + notice + inner + '</main></div></body></html>')
 
 
 def header(title, subtitle, actions=""):
@@ -227,7 +227,7 @@ def health():
 
 @app.get("/login")
 def login_form(req: Request):
-    inner = '<section class="login"><div class="logo">' + '<span class="mark">W</span><span>webcore <b>CRM</b></span></div><h1>Acesse seu painel</h1><p>Gestão de oportunidades, conversas e reuniões.</p><form method="post" action="/login">' + csrf_field(req) + '<label>E-mail<input type="email" name="email" required autocomplete="username"></label><label>Senha<input type="password" name="password" required autocomplete="current-password"></label><button class="primary">Entrar</button></form><small>Um ambiente privado da WebCore.</small></section>'
+    inner = '<section class="login"><div class="logo"><img class="wc-login-symbol" src="/assets/webcore-orbit.webp?v=official-1" width="74" height="74" alt="Símbolo orbital WebCore"><span>webcore <b>CRM</b></span></div><h1>Acesse seu painel</h1><p>Gestão de oportunidades, conversas e reuniões.</p><form method="post" action="/login">' + csrf_field(req) + '<label>E-mail<input type="email" name="email" required autocomplete="username"></label><label>Senha<input type="password" name="password" required autocomplete="current-password"></label><button class="primary">Entrar</button></form><small>Um ambiente privado da WebCore.</small></section>'
     return shell(req, "Entrar", inner, public=True)
 
 
