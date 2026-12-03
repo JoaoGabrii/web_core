@@ -36,7 +36,10 @@ def test_login_and_first_lead():
             follow_redirects=False
         )
         assert response.status_code == 303, response.text
-        # The sidebar should use the same brand identity.\n        sidebar = client.get("/leads")\n        assert "wc-logo-symbol" in sidebar.text\n        dashboard = client.get("/")
+        # The sidebar should use the same brand identity.
+        sidebar = client.get("/leads")
+        assert "wc-logo-symbol" in sidebar.text
+        dashboard = client.get("/")
         assert dashboard.status_code == 200, dashboard.text
         listed = client.get("/leads")
         assert listed.status_code == 200, listed.text
