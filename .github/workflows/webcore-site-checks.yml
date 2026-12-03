@@ -1,0 +1,29 @@
+name: Validate public WebCore site
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'templates/home.html'
+      - 'templates/base.html'
+      - 'static/**'
+      - 'privacidade.html'
+      - 'build_static.py'
+      - 'tests/test_site_public.py'
+      - '.github/workflows/webcore-site-checks.yml'
+  workflow_dispatch:
+
+jobs:
+  public-site:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Generate Cloudflare static site
+        run: python build_static.py
+      - name: Validate content, links, and inline JavaScript
+        run: python tests/test_site_public.py
