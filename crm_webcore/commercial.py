@@ -489,7 +489,11 @@ def install(app, dbmaker, base, Lead, Message, Appointment, Template, Event, Use
             profile(db,req)
             if not re.fullmatch(r"\d{4}-\d{2}",month or ""):
                 month=datetime.now().strftime("%Y-%m")
-            start=datetime.strptime(month+"-01","%Y-%m-%d")
+            try:
+                start=datetime.strptime(month+"-01","%Y-%m-%d")
+            except ValueError:
+                month=datetime.now().strftime("%Y-%m")
+                start=datetime.strptime(month+"-01","%Y-%m-%d")
             end=(start.replace(year=start.year+1,month=1) if start.month==12
                  else start.replace(month=start.month+1))
             leads=db.query(Lead).filter(Lead.created_at>=start,Lead.created_at<end).all()
@@ -530,7 +534,7 @@ def install(app, dbmaker, base, Lead, Message, Appointment, Template, Event, Use
                    ("Pipeline aberto",money(potential),"Propostas ainda em negociação"),
                    ("Perdidos",lost,"Leads na etapa Perdido")]
             cards="".join('<div class="wc-kpi"><small>'+esc(label)+'</small><strong>'+esc(value)+'</strong><p>'+esc(desc)+'</p></div>' for label,value,desc in items)
-            maxcount=max(source_count.values() or [1])
+            maxcount=max([1, *source_count.values()])
             sources_html="".join('<div class="wc-source-bar"><span>'+esc(s)+'</span><div><i style="width:'+str(round(100*n/maxcount))+'%"></i></div><b>'+str(n)+'</b></div>' for s,n in source_count.most_common())
             stage_count=Counter(l.stage for l in leads)
             steps="".join('<div class="wc-stage-stat"><span>'+esc(s)+'</span><strong>'+str(stage_count[s])+'</strong></div>' for s in stages)
