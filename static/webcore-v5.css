@@ -305,3 +305,16 @@ body.webcore-v5 .neo-footer-bottom a{font-size:9px!important;color:#aab9d0!impor
  body.webcore-v5 .neo-orb-disc{animation:none}
  body.webcore-v5 *{transition:none!important}
 }
+
+/* Mobile / tablet header reinforcement: collapse at 900px instead of 720px.
+   Legacy navigation CSS contains older breakpoints; this is intentionally last. */
+@media(max-width:900px){
+ body.webcore-v5 .neo-header .neo-nav{height:66px;position:relative}
+ body.webcore-v5 .neo-header .neo-menu-toggle{display:flex!important;order:3;flex-shrink:0;background:#152137;border:1px solid #617fa96b}
+ body.webcore-v5 .neo-header .neo-menu-toggle span{display:block!important;background:#fff!important;width:19px;height:2px}
+ body.webcore-v5 .neo-header .neo-links{display:none!important;position:absolute!important;top:65px;left:0;right:0;background:#0b121ff5!important;padding:17px 18px 22px;border:1px solid #263c5d;border-top:0;box-shadow:0 16px 32px #0008;flex-direction:column;align-items:stretch;gap:6px}
+ body.webcore-v5 .neo-header .neo-links.open{display:flex!important}
+ body.webcore-v5 .neo-header .neo-links a{font-size:14px;padding:11px 4px;color:#d6e4f8!important;border-bottom:1px solid #ffffff15}
+ body.webcore-v5 .neo-header .neo-links a:last-child{border-bottom:0}
+ body.webcore-v5 .neo-header-cta{margin-left:auto}
+}
