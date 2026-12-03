@@ -14,7 +14,7 @@ privacy = (public / "privacidade.html").read_text(encoding="utf-8")
 assert '{% block' not in home, "Unrendered Jinja remains"
 assert '<html lang="pt-BR">' in home, "Wrong page language"
 assert 'Sua ideia.' in home and 'Seu próximo passo.' in home
-assert len(re.findall(r'<h1\\b', home)) == 1, "Expected exactly one main heading"
+assert home.count("<h1") == 1, "Expected exactly one main heading"
 assert 'WebCore | Sites e sistemas para negócios reais' in home
 assert 'Nomad’s Barbell Club' in home and 'Luar Circus' in home, 'Portfolio projects missing'
 assert len(re.findall('data-plan-card="', home)) == 5, "Expected five services"
