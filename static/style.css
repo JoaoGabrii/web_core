@@ -1165,3 +1165,49 @@ body.visual-compact .pf-action{background:#192f50!important;color:#fff!important
 body.visual-compact .pf-action:hover{background:#4479e8!important}
 body.visual-compact .pf-content h3,body.visual-compact .pf-value b{color:#162b48!important}
 @media(max-width:760px){body.visual-compact .site-nav{background:#101827!important;color:#f5f7fb!important}}
+
+/* WEBCORE EDITORIAL V3 — legibility and visual hierarchy */
+body.visual-compact .hero h1{max-width:730px;line-height:1.07;letter-spacing:-.045em;text-wrap:balance}
+body.visual-compact .hero-copy>p{max-width:610px;line-height:1.68;font-size:clamp(14px,1.2vw,16px)}
+body.visual-compact .hero-trust{gap:8px 15px;flex-wrap:wrap}
+body.visual-compact .showcase-caption{font-size:11px;line-height:1.4}
+body.visual-compact .v2-about p,body.visual-compact .section-heading>p{line-height:1.7}
+body.visual-compact #planos .plan-card{padding:22px;display:flex;flex-direction:column}
+body.visual-compact #planos .plan-card .plan-sub{line-height:1.45;font-size:13px}
+body.visual-compact #planos .plan-card .plan-desc{line-height:1.65;font-size:13px;color:#62728b}
+body.visual-compact #planos .plan-card .feature-list{margin-bottom:16px}
+body.visual-compact #planos .plan-card .feature-list li{font-size:12px;line-height:1.58;padding-bottom:2px}
+body.visual-compact #planos .plan-featured .plan-desc{color:#d2dff4}
+body.visual-compact #planos .plan-featured .plan-sub{color:#bdd3ff}
+body.visual-compact #planos .plan-card .plan-foot{margin-top:auto}
+body.visual-compact #planos .section-note{line-height:1.7}
+body.visual-compact #marketing .growth-panel{gap:18px}
+body.visual-compact #marketing .growth-combo .growth-label{color:#2359aa}
+body.visual-compact .process-section .steps>div>span,
+body.visual-compact .pf-trust>span,
+body.visual-compact .pf-secondary{color:#4479e8}
+body.visual-compact .process-section .steps p{color:#5f7089;line-height:1.6}
+body.visual-compact .pf-secondary:hover{color:#214da5}
+body.visual-compact .quote-intro>p{line-height:1.72}
+body.visual-compact .delivery-toggle input:checked+.delivery-switch{background:#4479e8}
+body.visual-compact .delivery-toggle input:focus-visible+.delivery-switch{outline-color:#4479e8}
+body.visual-compact .quote-form .delivery-options{border-color:#dce4f0;background:#f5f7fb}
+body.visual-compact .quote-form .delivery-toggle strong{color:#172d4c}
+body.visual-compact .quote-form .delivery-email{border-color:#dce4f0}
+body.visual-compact .wc-footer-brand>p,body.visual-compact .wc-footer-cta>p{line-height:1.6}
+@media(min-width:1350px){
+  body.visual-compact #planos .plan-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+  body.visual-compact #planos .plan-card:nth-child(-n+3){grid-column:span 2;padding-inline:22px}
+  body.visual-compact #planos .plan-card:nth-child(n+4){grid-column:span 3;padding-inline:22px}
+  body.visual-compact #planos .plan-card h3{font-size:24px}
+  body.visual-compact #planos .featured-tag{font-size:9px;letter-spacing:.02em}
+}
+@media(max-width:760px){
+  body.visual-compact .hero h1{font-size:clamp(38px,10vw,56px);text-wrap:pretty}
+  body.visual-compact .hero-copy>p{font-size:14px}
+  body.visual-compact #planos .plan-grid{grid-template-columns:1fr!important}
+  body.visual-compact #planos .plan-card:nth-child(n){grid-column:1/-1}
+  body.visual-compact #planos .plan-card{padding:22px}
+  body.visual-compact .nav-quote{font-size:11px;padding:10px 12px}
+  body.visual-compact .v2-about h2{font-size:clamp(27px,7vw,36px)}
+}
