@@ -8,6 +8,8 @@ import logging
 import os
 import threading
 import time
+import urllib.request
+import webbrowser
 from datetime import datetime, timedelta
 
 import httpx
@@ -138,7 +140,23 @@ def sync_loop():
                 time.sleep(30)
 
 
+def open_browser_when_ready():
+    """Open the local login only after the HTTP server responds successfully."""
+    endpoint = "http://127.0.0.1:8787/healthz"
+    for _ in range(120):
+        time.sleep(1)
+        try:
+            with urllib.request.urlopen(endpoint, timeout=1.0) as response:
+                if response.status == 200:
+                    webbrowser.open("http://127.0.0.1:8787/login", new=2)
+                    return
+        except Exception:
+            continue
+    LOG.warning("CRM nao ficou acessivel na porta 8787; consulte as mensagens do terminal")
+
+
 if __name__ == "__main__":
     threading.Thread(target=sync_loop, name="webcore-relay-sync", daemon=True).start()
+    threading.Thread(target=open_browser_when_ready, name="webcore-browser", daemon=True).start()
     LOG.info("WebCore CRM LOCAL: http://127.0.0.1:8787/login")
     uvicorn.run(crm.app, host="127.0.0.1", port=8787, log_level="info", access_log=False)
