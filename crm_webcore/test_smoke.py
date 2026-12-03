@@ -22,6 +22,12 @@ def test_login_and_first_lead():
         assert health.status_code == 200, health.text
         login = client.get("/login")
         assert login.status_code == 200, login.text
+        assert "wc-login-symbol" in login.text, "Approved orbital logo missing on login"
+        assert "webcore-orbit.webp" in login.text, "Logo asset not linked"
+        assert 'rel="icon"' in login.text, "CRM favicon missing"
+        icon_response = client.get("/assets/webcore-orbit.webp")
+        assert icon_response.status_code == 200 and len(icon_response.content) > 500
+
         m = re.search(r'name="csrf" value="([^"]+)"', login.text)
         assert m, "CSRF token not present on login form"
         response = client.post(
@@ -30,7 +36,7 @@ def test_login_and_first_lead():
             follow_redirects=False
         )
         assert response.status_code == 303, response.text
-        dashboard = client.get("/")
+        # The sidebar should use the same brand identity.\n        sidebar = client.get("/leads")\n        assert "wc-logo-symbol" in sidebar.text\n        dashboard = client.get("/")
         assert dashboard.status_code == 200, dashboard.text
         listed = client.get("/leads")
         assert listed.status_code == 200, listed.text
