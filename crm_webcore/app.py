@@ -204,7 +204,7 @@ def flash(message, path):
 
 def shell(req, title, inner, current="", public=False):
     top = '<span class="mark">W</span><span class="brandname">webcore <small>CRM</small></span>'
-    items = [("Painel", "/", "dashboard"), ("Leads", "/leads", "leads"), ("Reuniões", "/meetings", "meetings"), ("Templates", "/templates", "templates"), ("Equipe", "/team", "team"), ("Minha conta", "/account", "account")]
+    items = [("Métricas", "/metricas", "metrics"), ("Inbox", "/inbox", "inbox"), ("Funil", "/funil", "kanban"), ("Leads", "/leads", "leads"), ("Propostas", "/negocios", "deals"), ("Serviços", "/servicos", "services"), ("Reuniões", "/agenda", "meetings"), ("Templates", "/templates", "templates"), ("Equipe", "/team", "team"), ("Minha conta", "/account", "account")]
     navigation = "".join('<a href="' + url + '" class="' + ("active" if key == current else "") + '">' + name + "</a>" for name, url, key in items)
     nav = "" if public else '<aside class="sidebar"><div class="sidebrand">' + top + '</div><nav>' + navigation + '</nav><form method="post" action="/logout">' + csrf_field(req) + '<button class="logout">Sair</button></form></aside>'
     msg = req.query_params.get("notice", "")
@@ -253,6 +253,7 @@ def logout(req: Request, csrf_token: str = Form("", alias="csrf")):
 
 @app.get("/")
 def dashboard(req: Request):
+    return RedirectResponse("/metricas", status_code=303)
     with DB() as db:
         user_of(req, db)
         total = db.query(func.count(Lead.id)).scalar() or 0
@@ -623,6 +624,11 @@ def account_change(req: Request, current: str = Form(...), new_password: str = F
         db.commit()
         return flash("Senha alterada. Remova a senha de bootstrap das variáveis da Railway após confirmar o acesso.", "/account")
 
+
+# Additive full commercial interface. Registers models BEFORE startup create_all.
+import commercial
+commercial.install(app, DB, Base, Lead, Message, Appointment, Template, Event, User,
+                   STAGES, SOURCES, esc, csrf_field, check_csrf, user_of, shell, flash, event)
 
 # Outermost middleware, installed after gate: populates request.session
 # before the authentication middleware reads it.
