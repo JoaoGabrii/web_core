@@ -54,7 +54,7 @@ assert '@media(min-width:721px) and (max-width:999px)' in new_css, 'Tablet layou
 assert 'min-height:0;padding-block:40px 49px' in new_css, 'Zoom/mobile natural scroll behavior missing'
 assert 'Ajuste pontual aprovado: separação do símbolo +' in new_css, 'Bullet alignment correction missing'
 assert 'WEBCORE HEADER ALIGNMENT PATCH' not in new_css, 'Unapproved header changes reintroduced'
-assert 'webcore-v5.css?v=services-fit-1' in home, 'New layout CSS is not loaded'
+assert 'webcore-v5.css?v=services-fit-2' in home, 'New layout CSS is not loaded'
 assert 'Alunas fictícias' in home, 'Portfolio demo must identify sample data'
 assert '<h1>Política de Privacidade</h1>' in privacy
 assert 'webcoredigital@outlook.com' in privacy
