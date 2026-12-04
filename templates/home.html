@@ -175,22 +175,22 @@
     var email=document.getElementById('email').disabled?'':document.getElementById('email').value.trim();
     var details=document.getElementById('message').value.trim();
     var plans={
-      'Simples':{title:'Plano Start',desc:'Página única para apresentar a empresa, os serviços e os canais de contato.',ask:'Preciso de uma presença digital profissional e fácil de acessar pelo celular.'},
-      'Intermediário':{title:'Plano Intermediário',desc:'Site com painel administrativo para atualizar textos e imagens.',ask:'Preciso atualizar o conteúdo com autonomia, sem solicitar cada alteração ao desenvolvedor.'},
-      'Pro':{title:'Plano Pro',desc:'Site com painel e banco de dados para cadastrar e consultar informações.',ask:'Quero organizar os cadastros e os registros da minha empresa.'},
-      'Ultimate':{title:'Plano Ultimate',desc:'Sistema com banco de dados, usuários e permissões por perfil.',ask:'Preciso de diferentes tipos de acesso para minha equipe.'},
-      'Ultimate + CRM':{title:'Plano Ultimate + CRM',desc:'Sistema com gestão de clientes, histórico de contatos e funil de negociações.',ask:'Quero acompanhar clientes e oportunidades em um único painel.'}
+      'Simples':{title:'Plano Start',desc:'Página única para apresentar a empresa, os serviços e os canais de contato.',ask:'Quero apresentar minha empresa em um site que funcione bem no celular.'},
+      'Intermediário':{title:'Plano Intermediário',desc:'Site com painel administrativo para atualizar textos e imagens.',ask:'Quero conseguir atualizar os textos e as imagens do site por conta própria.'},
+      'Pro':{title:'Plano Pro',desc:'Site com painel e banco de dados para cadastrar e consultar informações.',ask:'Preciso de um sistema para organizar cadastros e consultar informações.'},
+      'Ultimate':{title:'Plano Ultimate',desc:'Sistema com banco de dados, usuários e permissões por perfil.',ask:'Quero que cada pessoa da equipe tenha acesso apenas às funções necessárias.'},
+      'Ultimate + CRM':{title:'Plano Ultimate + CRM',desc:'Sistema com gestão de clientes, histórico de contatos e funil de negociações.',ask:'Preciso acompanhar clientes, atendimentos e propostas no mesmo sistema.'}
     };
     var plan=chosenPlan?(plans[chosenPlan]||{title:'Plano '+chosenPlan,desc:'Solução personalizada.',ask:'Quero saber mais sobre este plano.'}):null;
     var intro=plan&&hasMarketing?'Gostaria de uma proposta que inclua desenvolvimento e gestão de anúncios.':hasMarketing?'Tenho interesse no serviço mensal de gestão de anúncios.':!plan?'Gostaria de receber uma proposta personalizada para a minha empresa.':plan.title==='Plano Start'?'Preciso de uma página profissional para a minha empresa.':plan.title==='Plano Intermediário'?'Preciso de um site que permita atualizar textos e imagens.':plan.title==='Plano Pro'?'Preciso de um site com cadastros e consultas de informações.':plan.title==='Plano Ultimate'?'Preciso de um sistema com diferentes níveis de acesso.':'Preciso de um sistema para acompanhar clientes e negociações.';
-    var lines=['Olá! Gostaria de solicitar um orçamento à WebCore.','',intro,''];
+    var lines=['Olá, tudo bem? Gostaria de conversar sobre um projeto para minha empresa.','',intro,''];
     if(!plan&&!hasMarketing){lines.push('*Tipo de projeto:* A definir conforme as necessidades da empresa.','');}
-    if(plan){lines.push('*Solução de interesse:* '+plan.title,plan.desc,'','*Objetivo:* '+plan.ask,'');}
-    if(hasMarketing){lines.push('*Gestão mensal de anúncios:* Solicito informações sobre os serviços incluídos, o investimento na gestão e a verba destinada aos anúncios.','');}
+    if(plan){lines.push('*Serviço de interesse:* '+plan.title,plan.desc,'','*O que preciso:* '+plan.ask,'');}
+    if(hasMarketing){lines.push('*Gestão de anúncios:* Também quero saber como funciona o serviço e quais são os custos de gestão e de anúncios.','');}
     lines.push('*Dados para contato*','Nome: '+(name||'A preencher'),'WhatsApp: '+(contact||'A preencher'));
     if(email)lines.push('E-mail: '+email);
     if(details)lines.push('','*Detalhes do projeto*',details);
-    lines.push('','Gostaria de conversar sobre as funcionalidades, os valores e os prazos. Obrigado!');
+    lines.push('','Podemos conversar sobre os detalhes, os valores e os prazos? Obrigado!');
     return lines.join('\n');
   }
   function refreshPreview(){
@@ -242,7 +242,7 @@
   });
   ['name','contact','email','message'].forEach(function(id){document.getElementById(id).addEventListener('input',function(){this.setCustomValidity('');refreshPreview();});});
   var fastLink=document.getElementById('whatsapp-first');
-  fastLink.addEventListener('click',function(){var msg='Olá! Gostaria de solicitar um orçamento para '+(chosenPlan?'o plano '+(chosenPlan==='Simples'?'Start':chosenPlan):'um projeto digital')+(hasMarketing?' com gestão de anúncios':'')+'. Poderíamos conversar sobre as opções?';fastLink.href='https://wa.me/5518997463778?text='+encodeURIComponent(msg);});
+  fastLink.addEventListener('click',function(){var msg='Olá, tudo bem? Tenho interesse em '+(chosenPlan?'conhecer o plano '+(chosenPlan==='Simples'?'Start':chosenPlan):'desenvolver um projeto')+(hasMarketing?' e saber mais sobre a gestão de anúncios':'')+'. Podemos conversar sobre um orçamento?';fastLink.href='https://wa.me/5518997463778?text='+encodeURIComponent(msg);});
   update();
 })();
 </script>
