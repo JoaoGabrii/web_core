@@ -537,120 +537,12 @@ body.webcore-v5 .neo-footer .neo-brand .brand-mark.brand-orbit{
   }
 }
 
-
-/* WEBCORE HEADER ALIGNMENT PATCH — logo and layout */
-@media(min-width:1081px){
-  body.webcore-v5 .neo-header .neo-nav{
-    display:grid;
-    grid-template-columns:minmax(210px,1fr) auto minmax(210px,1fr);
-    align-items:center;
-    column-gap:clamp(20px,2.5vw,45px);
-  }
-  body.webcore-v5 .neo-header .neo-brand{justify-self:start}
-  body.webcore-v5 .neo-header .neo-links{justify-self:center}
-  body.webcore-v5 .neo-header .neo-header-cta{justify-self:end; margin-left:0}
-}
-body.webcore-v5 .neo-header .neo-brand{
-  display:inline-flex;align-items:center;justify-content:flex-start;
-  min-width:0;gap:12px;line-height:1;letter-spacing:-.045em;
-}
-body.webcore-v5 .neo-header .neo-brand .brand-mark.brand-orbit{
-  display:grid!important;place-items:center!important;
-  width:44px!important;height:44px!important;min-width:44px!important;flex:0 0 44px;
-  line-height:0;vertical-align:middle;overflow:visible!important
-}
-body.webcore-v5 .neo-header .neo-brand .brand-orbit img{
-  display:block;width:100%!important;height:100%!important;max-width:100%;
-  object-fit:contain;object-position:center;
-  transform:scale(1.12);transform-origin:center;
-  filter:drop-shadow(0 0 5px #4b91f73b)
-}
-body.webcore-v5 .neo-header .neo-brand .brand-wordmark{
-  display:inline-block;white-space:nowrap;line-height:1.1;letter-spacing:-.065em;
-  font-size:clamp(21px,1.75vw,26px)
-}
-body.webcore-v5 .neo-header .neo-header-cta{
-  display:inline-flex;flex:0 0 auto;align-items:center;gap:9px;
-  min-height:43px;line-height:1.2;
-}
-body.webcore-v5 .neo-footer .neo-brand{align-items:center;gap:13px}
-body.webcore-v5 .neo-footer .neo-brand .brand-mark.brand-orbit{
-  display:grid!important;place-items:center!important;
-  width:56px!important;height:56px!important;min-width:56px!important;flex:0 0 56px
-}
-body.webcore-v5 .neo-footer .neo-brand .brand-orbit img{
-  display:block;width:100%;height:100%;object-fit:contain;
-  transform:scale(1.07);filter:drop-shadow(0 0 6px #4b91f73b)
-}
-body.webcore-v5 .neo-footer .neo-brand .brand-wordmark{font-size:clamp(28px,2.4vw,34px);line-height:1.1}
-/* Compress navigation BEFORE it would push the brand or CTA out of alignment. */
-@media(min-width:901px) and (max-width:1080px){
- body.webcore-v5 .neo-header .neo-nav{position:relative;display:flex;gap:12px}
- body.webcore-v5 .neo-header .neo-menu-toggle{
-   display:flex!important;order:3;flex-shrink:0;
-   align-items:center;justify-content:center;flex-direction:column;gap:5px;
-   width:43px;height:43px;padding:10px;border-radius:4px;
-   background:#152137;border:1px solid #617fa96b
- }
- body.webcore-v5 .neo-header .neo-menu-toggle span{display:block!important;width:19px;height:2px;background:#fff!important}
- body.webcore-v5 .neo-header .neo-links{
-   display:none!important;position:absolute!important;top:calc(100% - 1px);left:0;right:0;
-   z-index:15;background:#0b121ff5!important;border:1px solid #263c5d;border-top:0;
-   padding:17px 18px 22px;box-shadow:0 16px 32px #0008;
-   flex-direction:column;align-items:stretch;gap:6px;
- }
- body.webcore-v5 .neo-header .neo-links.open{display:flex!important}
- body.webcore-v5 .neo-header .neo-links a{font-size:14px;padding:11px 4px;border-bottom:1px solid #ffffff15;color:#d6e4f8!important}
- body.webcore-v5 .neo-header .neo-header-cta{margin-left:auto}
-}
-@media(max-width:900px){
- body.webcore-v5 .neo-header .neo-brand .brand-mark.brand-orbit{
-   width:39px!important;height:39px!important;min-width:39px!important;flex-basis:39px
- }
- body.webcore-v5 .neo-header .neo-brand .brand-wordmark{font-size:22px}
- body.webcore-v5 .neo-header .neo-brand{gap:8px}
-}
-@media(max-width:390px){
- body.webcore-v5 .neo-header .neo-brand .brand-mark.brand-orbit{
-   width:34px!important;height:34px!important;min-width:34px!important;flex-basis:34px
- }
- body.webcore-v5 .neo-header .neo-brand .brand-wordmark{font-size:19px}
- body.webcore-v5 .neo-header .neo-brand{gap:6px}
-}
-
-/* SERVICE LIST SPACING FIX — readable gap between '+' and text */
-body.webcore-v5 #planos .neo-service-card .feature-list{
-  display:grid;
-  gap:8px;
-  margin-bottom:20px!important;
-}
+/* Ajuste pontual aprovado: separação do símbolo + e da descrição, sem mudar o layout. */
 body.webcore-v5 #planos .neo-service-card .feature-list li{
-  position:relative;
-  padding-left:29px!important;
-  line-height:1.53!important;
-  font-size:12px;
-  margin:0!important;
+  padding-left:27px!important;
 }
 body.webcore-v5 #planos .neo-service-card .feature-list li::before{
-  left:3px!important;
-  top:0!important;
+  left:1px;
   width:17px;
-  font-size:15px;
-  line-height:1.25;
-  font-weight:700;
-  text-align:left;
-  color:#8ab3ff;
-}
-@media(min-width:901px) and (max-height:790px){
-  body.webcore-v5 #planos .neo-service-card .feature-list{gap:5px;margin-bottom:9px!important}
-  body.webcore-v5 #planos .neo-service-card .feature-list li{
-    padding-left:25px!important;
-    font-size:11px;
-    line-height:1.42!important;
-  }
-  body.webcore-v5 #planos .neo-service-card .feature-list li::before{left:2px!important;font-size:13px}
-}
-@media(max-width:720px){
-  body.webcore-v5 #planos .neo-service-card .feature-list{gap:7px}
-  body.webcore-v5 #planos .neo-service-card .feature-list li{padding-left:28px!important}
+  text-align:center;
 }
