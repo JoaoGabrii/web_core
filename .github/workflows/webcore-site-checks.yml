@@ -10,6 +10,7 @@ on:
       - 'privacidade.html'
       - 'build_static.py'
       - 'tests/test_site_public.py'
+      - 'tests/test_services_responsive.py'
       - '.github/workflows/webcore-site-checks.yml'
   workflow_dispatch:
 
@@ -27,3 +28,9 @@ jobs:
         run: python build_static.py
       - name: Validate content, links, and inline JavaScript
         run: python tests/test_site_public.py
+      - name: Install Chromium for responsive tests
+        run: |
+          python -m pip install playwright==1.56.0
+          python -m playwright install --with-deps chromium
+      - name: Test service cards at desktop, notebook, tablet, phone and zoom
+        run: python tests/test_services_responsive.py
