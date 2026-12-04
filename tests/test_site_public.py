@@ -43,11 +43,9 @@ assert 'WEBCORE LANDING V4' in css, "Base styles unavailable"
 new_css = (public / 'static' / 'webcore-v5.css').read_text(encoding='utf-8')
 assert 'Premium editorial design' in new_css and '@media(max-width:720px)' in new_css and '@media(max-width:900px)' in new_css
 assert 'WEBCORE V5.1' in new_css and 'max-height:790px' in new_css, 'Notebook fit styles missing'
-assert 'WEBCORE HEADER ALIGNMENT PATCH' in new_css, 'Brand alignment patch missing'
-assert 'SERVICE LIST SPACING FIX' in new_css, 'Service item spacing fix missing'
-assert '@media(min-width:901px) and (max-width:1080px)' in new_css, 'Notebook navigation rule missing'
-assert home.count('webcore-orbit.webp') >= 2, 'Header/footer new orbital logos missing'
-assert 'webcore-v5.css?v=orbital-3' in home, 'New layout CSS is not loaded'
+assert 'Ajuste pontual aprovado: separação do símbolo +' in new_css, 'Bullet alignment correction missing'
+assert 'WEBCORE HEADER ALIGNMENT PATCH' not in new_css, 'Unapproved header changes reintroduced'
+assert 'webcore-v5.css?v=orbital-plus-only-1' in home, 'New layout CSS is not loaded'
 assert 'Alunas fictícias' in home, 'Portfolio demo must identify sample data'
 assert '<h1>Política de Privacidade</h1>' in privacy
 assert 'webcoredigital@outlook.com' in privacy
