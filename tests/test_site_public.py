@@ -39,7 +39,10 @@ assert 'PRESENÇA DIGITAL' in home and 'COMO TRABALHAMOS' in home
 assert 'PROJETOS' in home and 'VAMOS CONVERSAR' in home
 assert home.count('<ul class="feature-list">') == 5
 assert 'No decorative step numbers' in (public / 'static' / 'webcore-v5.css').read_text(encoding='utf-8')
-assert not re.search(r'(?:0[1-5]\s*/\s*|class="neo-index"|<span>0[1-4]</span>)', home), 'Decorative numbering reintroduced'
+# Ignore embedded demonstration images and scripts when checking visible labels.
+readable_html = re.sub(r'data:image/[^"\\s]+', '[embedded-image]', home)
+readable_html = re.sub(r'<script\\b[^>]*>[\\s\\S]*?</script>', '', readable_html)
+assert not re.search(r'(?:0[1-5]\\s*/\\s*|class="neo-index"|<span>0[1-4]</span>)', readable_html), 'Decorative numbering reintroduced'
 assert 'neo-hero' in home and 'neo-services' in home and 'neo-marketing' in home
 assert 'WEBCORE LANDING V4' in css, "Base styles unavailable"
 new_css = (public / 'static' / 'webcore-v5.css').read_text(encoding='utf-8')
