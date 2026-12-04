@@ -556,3 +556,164 @@ body.webcore-v5 .neo-process .neo-steps h3{margin-top:0}
  body.webcore-v5 .neo-process .neo-steps article::before{margin-bottom:11px}
  body.webcore-v5 .neo-process .neo-steps h3{margin-top:0}
 }
+
+
+/* WEBCORE SERVICES V6 — viewport-aware, zoom-safe responsive layout
+   Only #planos is changed. Never crop content to force a one-screen section. */
+body.webcore-v5 #planos.neo-services{
+  --wc-card-gap:clamp(10px,1.35svh,15px);
+  display:flex;
+  align-items:center;
+  min-height:calc(100svh - var(--neo-header-h,82px));
+  height:auto;
+  padding-block:clamp(26px,4svh,58px)!important;
+}
+body.webcore-v5 #planos.neo-services>.neo-container{
+  width:min(1280px,calc(100% - 64px));
+  margin-inline:auto;
+}
+body.webcore-v5 #planos .neo-section-head{
+  margin-bottom:clamp(15px,2.5svh,27px);
+  gap:clamp(20px,4vw,56px);
+}
+body.webcore-v5 #planos .neo-section-head h2{
+  font-size:clamp(31px,min(3.8vw,6svh),51px);
+  line-height:1.12;
+  text-wrap:balance;
+}
+body.webcore-v5 #planos .neo-kicker{
+  margin-bottom:clamp(7px,1.5svh,15px);
+}
+body.webcore-v5 #planos .neo-section-head>p{
+  max-width:355px;
+  font-size:clamp(12px,1vw,14px);
+  line-height:1.55;
+}
+body.webcore-v5 #planos .neo-plan-grid{
+  display:grid;
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:var(--wc-card-gap);
+  align-items:stretch;
+}
+body.webcore-v5 #planos .neo-service-card{
+  grid-column:span 2;
+  min-width:0;
+  min-height:0;
+  height:100%;
+  padding:clamp(16px,1.8svh,24px)!important;
+  display:flex;
+  flex-direction:column;
+}
+body.webcore-v5 #planos .neo-service-card:nth-child(4),
+body.webcore-v5 #planos .neo-service-card:nth-child(5){
+  grid-column:span 3;
+}
+body.webcore-v5 #planos .neo-service-card .neo-card-top{
+  margin-bottom:clamp(7px,1.15svh,14px);
+}
+body.webcore-v5 #planos .neo-service-card h3{
+  font-size:clamp(23px,min(2.45vw,4.5svh),32px);
+  margin-bottom:5px!important;
+  line-height:1.13;
+}
+body.webcore-v5 #planos .neo-service-card .plan-sub{
+  font-size:clamp(12px,1.05vw,13.5px);
+  line-height:1.4;
+  margin:0 0 6px!important;
+}
+body.webcore-v5 #planos .neo-service-card .plan-desc{
+  font-size:clamp(11.5px,.98vw,12.5px);
+  line-height:1.5;
+  margin:0 0 clamp(6px,1svh,11px)!important;
+  min-height:0;
+}
+body.webcore-v5 #planos .neo-service-card .feature-list{
+  display:grid;
+  gap:clamp(3px,.65svh,7px);
+  margin:0 0 clamp(9px,1.1svh,15px)!important;
+}
+body.webcore-v5 #planos .neo-service-card .feature-list li{
+  font-size:clamp(11px,.91vw,12px);
+  line-height:1.42;
+  padding-left:27px!important;
+}
+body.webcore-v5 #planos .neo-service-card .plan-foot{
+  margin-top:auto!important;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  padding-top:clamp(8px,1.1svh,13px)!important;
+}
+body.webcore-v5 #planos .neo-service-card .choose-plan{
+  flex-shrink:0;
+  padding:clamp(8px,1svh,11px) 11px!important;
+  font-size:11px;
+  min-height:34px;
+}
+body.webcore-v5 #planos .neo-service-note{
+  font-size:11px;
+  margin:clamp(9px,1.4svh,17px) 0 0;
+  line-height:1.55;
+}
+
+/* Wide but short screens, e.g. 1366×768: fit the five cards into two rows. */
+@media(min-width:1000px) and (max-height:800px){
+  body.webcore-v5 #planos.neo-services{
+    padding-block:clamp(16px,3svh,27px)!important;
+  }
+  body.webcore-v5 #planos .neo-section-head{
+    margin-bottom:clamp(9px,1.9svh,17px);
+  }
+  body.webcore-v5 #planos .neo-section-head h2{
+    font-size:clamp(29px,min(3.3vw,5.9svh),43px);
+  }
+  body.webcore-v5 #planos .neo-kicker{margin-bottom:6px}
+  body.webcore-v5 #planos .neo-plan-grid{gap:9px}
+  body.webcore-v5 #planos .neo-service-card{
+    padding:clamp(11px,1.7svh,16px)!important;
+  }
+  body.webcore-v5 #planos .neo-service-card .neo-card-top{margin-bottom:7px}
+  body.webcore-v5 #planos .neo-service-card h3{font-size:clamp(22px,2.15vw,28px);margin-bottom:4px!important}
+  body.webcore-v5 #planos .neo-service-card .plan-sub{font-size:12px;margin-bottom:4px!important}
+  body.webcore-v5 #planos .neo-service-card .plan-desc{font-size:11.5px;line-height:1.4;margin-bottom:6px!important}
+  body.webcore-v5 #planos .neo-service-card .feature-list{gap:3px;margin-bottom:8px!important}
+  body.webcore-v5 #planos .neo-service-card .feature-list li{font-size:11px;line-height:1.35}
+  body.webcore-v5 #planos .neo-service-card .plan-foot{padding-top:8px!important}
+  body.webcore-v5 #planos .neo-service-card .choose-plan{padding:8px 10px!important;min-height:32px}
+  body.webcore-v5 #planos .neo-service-note{margin-top:9px}
+}
+/* Typical notebooks still get two rows; narrower tablets switch to two columns. */
+@media(min-width:1000px) and (max-width:1100px){
+  body.webcore-v5 #planos .neo-plan-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+  body.webcore-v5 #planos .neo-service-card:nth-child(-n+3){grid-column:span 2}
+  body.webcore-v5 #planos .neo-service-card:nth-child(n+4){grid-column:span 3}
+}
+@media(min-width:721px) and (max-width:999px){
+  body.webcore-v5 #planos.neo-services{padding-block:45px!important;align-items:stretch}
+  body.webcore-v5 #planos.neo-services>.neo-container{width:calc(100% - 48px)}
+  body.webcore-v5 #planos .neo-plan-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  body.webcore-v5 #planos .neo-service-card:nth-child(n){grid-column:span 1}
+  body.webcore-v5 #planos .neo-service-card:last-child{grid-column:span 2}
+  body.webcore-v5 #planos .neo-service-card{padding:20px!important}
+  body.webcore-v5 #planos .neo-service-card .plan-desc{font-size:12px}
+  body.webcore-v5 #planos .neo-service-card .feature-list li{font-size:12px}
+}
+/* Mobile and high browser zoom: readable single-column cards, natural scroll. */
+@media(max-width:720px){
+  body.webcore-v5 #planos.neo-services{min-height:0;padding-block:40px 49px!important;align-items:stretch}
+  body.webcore-v5 #planos.neo-services>.neo-container{width:calc(100% - 36px)}
+  body.webcore-v5 #planos .neo-section-head{margin-bottom:25px}
+  body.webcore-v5 #planos .neo-section-head h2{font-size:clamp(33px,8vw,43px)}
+  body.webcore-v5 #planos .neo-plan-grid{grid-template-columns:1fr;gap:12px}
+  body.webcore-v5 #planos .neo-service-card:nth-child(n){grid-column:1/-1}
+  body.webcore-v5 #planos .neo-service-card{padding:21px!important}
+  body.webcore-v5 #planos .neo-service-card .plan-sub{font-size:13px}
+  body.webcore-v5 #planos .neo-service-card .plan-desc{font-size:12px}
+  body.webcore-v5 #planos .neo-service-card .feature-list li{font-size:12px}
+  body.webcore-v5 #planos .neo-service-card .choose-plan{font-size:11px}
+}
+/* Very short/zoomed windows must scroll normally, never crop cards. */
+@media(max-height:640px) and (min-width:721px){
+  body.webcore-v5 #planos.neo-services{min-height:0;align-items:stretch}
+}
