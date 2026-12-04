@@ -546,3 +546,13 @@ body.webcore-v5 #planos .neo-service-card .feature-list li::before{
   width:17px;
   text-align:center;
 }
+
+/* No decorative step numbers: understated visual divider. */
+body.webcore-v5 .neo-process .neo-steps article::before{
+ content:"";display:block;width:31px;height:2px;background:#4a7ee4;margin-bottom:20px;
+}
+body.webcore-v5 .neo-process .neo-steps h3{margin-top:0}
+@media(max-width:720px){
+ body.webcore-v5 .neo-process .neo-steps article::before{margin-bottom:11px}
+ body.webcore-v5 .neo-process .neo-steps h3{margin-top:0}
+}
