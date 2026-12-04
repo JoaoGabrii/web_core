@@ -35,9 +35,11 @@ assert (public / "static" / "favicon.svg").stat().st_size > 1000
 sections = ('id="planos"', 'id="marketing"', 'id="processo"', 'id="portfolio"', 'id="orcamento"')
 positions = [home.index(section) for section in sections]
 assert positions == sorted(positions), "Homepage sections are not in the expected order"
-assert "01 / PRESENÇA DIGITAL" in home and "COMO TRABALHAMOS" in home
-assert "03" in home and "04" in home and "VAMOS CONVERSAR" in home
+assert 'PRESENÇA DIGITAL' in home and 'COMO TRABALHAMOS' in home
+assert 'PROJETOS' in home and 'VAMOS CONVERSAR' in home
 assert home.count('<ul class="feature-list">') == 5
+assert 'No decorative step numbers' in (public / 'static' / 'webcore-v5.css').read_text(encoding='utf-8')
+assert not re.search(r'(?:0[1-5]\s*/\s*|class="neo-index"|<span>0[1-4]</span>)', home), 'Decorative numbering reintroduced'
 assert 'neo-hero' in home and 'neo-services' in home and 'neo-marketing' in home
 assert 'WEBCORE LANDING V4' in css, "Base styles unavailable"
 new_css = (public / 'static' / 'webcore-v5.css').read_text(encoding='utf-8')
@@ -45,7 +47,7 @@ assert 'Premium editorial design' in new_css and '@media(max-width:720px)' in ne
 assert 'WEBCORE V5.1' in new_css and 'max-height:790px' in new_css, 'Notebook fit styles missing'
 assert 'Ajuste pontual aprovado: separação do símbolo +' in new_css, 'Bullet alignment correction missing'
 assert 'WEBCORE HEADER ALIGNMENT PATCH' not in new_css, 'Unapproved header changes reintroduced'
-assert 'webcore-v5.css?v=orbital-plus-only-1' in home, 'New layout CSS is not loaded'
+assert 'webcore-v5.css?v=copy-natural-1' in home, 'New layout CSS is not loaded'
 assert 'Alunas fictícias' in home, 'Portfolio demo must identify sample data'
 assert '<h1>Política de Privacidade</h1>' in privacy
 assert 'webcoredigital@outlook.com' in privacy
