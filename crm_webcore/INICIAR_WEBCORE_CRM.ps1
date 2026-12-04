@@ -24,9 +24,18 @@ $venv = Join-Path $root ".venv"
 $exe = Join-Path $venv "Scripts\python.exe"
 if (-not (Test-Path $exe)) {
   Write-Host "Criando o ambiente Python da WebCore..." -ForegroundColor Cyan
-  if ($pythonCmd) { & py -3.11 -m venv $venv }
-  else { & python -m venv $venv }
-  if ($LASTEXITCODE -ne 0) { throw "Instale o Python 3.11+ e marque Add Python to PATH." }
+  $venvCreated = $false
+  if ($pythonCmd) {
+    foreach ($version in @("-3.11", "-3.12", "-3.13", "-3")) {
+      & py $version -m venv $venv 2>$null
+      if ($LASTEXITCODE -eq 0 -and (Test-Path $exe)) { $venvCreated = $true; break }
+    }
+  }
+  if (-not $venvCreated) {
+    & python -m venv $venv
+    $venvCreated = ($LASTEXITCODE -eq 0 -and (Test-Path $exe))
+  }
+  if (-not $venvCreated) { throw "Python 3.11 ou superior nao encontrado. Instale Python em python.org e marque Add Python to PATH." }
 }
 $requirementsHash = (Get-FileHash (Join-Path $root "requirements.txt") -Algorithm SHA256).Hash
 $installedHashFile = Join-Path $local "requirements.sha256"
