@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101B2D">
+<meta name="robots" content="noindex,nofollow">
+<title>Prévia de identidade — WebCore</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#101B2D;--ink2:#1B3150;--paper:#F2F5F8;--white:#FFFFFF;--blue:#4577C6;--blue2:#89B1EF;--text:#15243B;--muted:#9EAECA;--line:#344762;--max:1260px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:"DM Sans",sans-serif;background:var(--ink);color:var(--white);overflow-x:hidden}a{text-decoration:none;color:inherit}button{font:inherit;cursor:pointer}svg{display:block}.wrap{width:min(var(--max),calc(100% - 72px));margin:auto}
+.skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:16px;background:white;color:#111;padding:10px;z-index:30}
+.demo-band{background:#DCE8FA;color:#172942;display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;text-align:center;padding:10px 22px;font-size:12px;font-weight:700;letter-spacing:.01em}.demo-band span{background:#20395F;color:white;border-radius:20px;padding:4px 10px;font-size:10px}
+.header{background:var(--ink);border-bottom:1px solid #3D516E;position:sticky;top:0;z-index:20}.nav{height:78px;display:flex;justify-content:space-between;align-items:center;gap:22px}
+.brand{display:inline-flex;align-items:center;gap:11px;color:#fff;white-space:nowrap}.brand-symbol{width:36px;height:46px;display:block}.brand-word{font-family:Manrope,sans-serif;font-size:28px;font-weight:800;letter-spacing:-.08em}
+.nav-links{display:flex;gap:31px;font-size:13px;color:#D8E2EF;font-weight:600}.nav-links a:hover{text-decoration:underline;text-underline-offset:6px}.nav-cta{display:flex;align-items:center;gap:20px;background:#F3F6FA;padding:14px 17px;color:#101B2D;font-size:12px;font-weight:800}.nav-cta:hover{background:#DCE8FA}
+.hero{background:var(--ink);border-bottom:1px solid #2E4260;min-height:min(750px,calc(100svh - 115px));display:flex;align-items:center;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;right:7%;top:12%;width:1px;height:76%;background:#344B6B;opacity:.6}.hero-inner{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(300px,.82fr);align-items:center;gap:38px;padding-top:65px;padding-bottom:65px;position:relative;z-index:1}
+.eyebrow,.kicker{font-size:10px;letter-spacing:.19em;font-weight:800;text-transform:uppercase;display:flex;align-items:center;gap:13px}.dot{width:8px;height:8px;background:var(--blue2);border-radius:50%;flex:none}
+.hero h1{font:700 clamp(47px,6.1vw,89px)/1.045 "Space Grotesk",sans-serif;letter-spacing:-.067em;margin:25px 0;max-width:790px}.hero h1 strong{color:var(--blue2);font-weight:700}.hero p{max-width:525px;font-size:16px;line-height:1.76;color:#BECCDD;margin:0 0 29px}.actions{display:flex;gap:22px;align-items:center;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:space-between;gap:24px;padding:15px 20px;background:var(--blue);color:#fff;font-size:13px;font-weight:750;border:0;min-height:52px}.btn:hover{background:#315EA5}.text-link{border-bottom:1px solid #7C95B4;padding-bottom:9px;font-size:13px;font-weight:750}
+.hero-art{min-height:400px;display:grid;place-items:center;position:relative}.symbol-panel{background:#203657;border:1px solid #53739D;width:min(100%,400px);aspect-ratio:1/1;display:grid;place-items:center;position:relative}.symbol-panel:before,.symbol-panel:after{content:"";position:absolute;width:42px;height:42px;border-color:#7593BC;border-style:solid}.symbol-panel:before{top:-14px;left:-14px;border-width:2px 0 0 2px}.symbol-panel:after{right:-14px;bottom:-14px;border-width:0 2px 2px 0}.symbol-main{height:72%;width:60%;color:#A4C5F3}
+.art-tag{position:absolute;bottom:32px;right:-18px;background:#F1F5FA;color:#172B47;padding:11px 16px;font-size:10px;letter-spacing:.14em;font-weight:800}
+.intro{background:#E6EDF6;color:#14243C;padding:28px 0}.intro-row{display:flex;align-items:center;gap:25px;justify-content:space-between}.intro-row span{font-size:10px;font-weight:900;letter-spacing:.12em;color:#42679B}.intro-row p{font:600 clamp(16px,2vw,22px)/1.5 Manrope,sans-serif;letter-spacing:-.025em;max-width:850px;margin:0}
+.section{padding:90px 0}.head{display:flex;align-items:end;justify-content:space-between;gap:38px;margin-bottom:31px}.head h2{font:700 clamp(37px,4vw,54px)/1.1 "Space Grotesk",sans-serif;letter-spacing:-.05em;margin:15px 0 0}.head h2 em{font-style:normal;color:var(--blue2)}.head p{font-size:14px;line-height:1.7;color:#B4C4DA;max-width:350px;margin:0}.services{background:#15243B}.kicker{color:#8BACDD}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.service-card{border:1px solid #38506D;background:#1D3150;min-height:260px;padding:24px;display:flex;flex-direction:column;gap:10px}.service-card h3{font:700 26px "Space Grotesk",sans-serif;letter-spacing:-.04em;margin:9px 0 0}.service-card p{font-size:13px;color:#B6C8DD;line-height:1.65;margin:0}.service-card span{font-size:10px;letter-spacing:.15em;font-weight:800;color:#91B4E9}.card-foot{margin-top:auto;padding-top:18px;border-top:1px solid #38506D;display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700}.card-foot b{color:#9EC3FF;font-size:19px}
+.work{background:#F2F5F8;color:#13243B}.work .head p{color:#5B718C}.work .head h2 em{color:#4577C6}.work .kicker{color:#3C69A7}.portfolio{display:grid;grid-template-columns:1fr 1fr;gap:17px}.project{background:white;border:1px solid #CED7E2;min-height:265px;overflow:hidden}.project-art{height:180px;background:#1B3150;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}.project-art.b{background:#DCE5F0}.screen{width:65%;height:135px;border:6px solid #324B70;border-bottom-width:13px;background:#F4F6F9;box-shadow:14px 18px 0 #0A15254D;transform:translateY(23px) rotate(-5deg);padding:13px}.screen .bar{height:13px;background:#4275C7;margin-bottom:10px}.screen .line{height:8px;background:#C8D5E5;margin-bottom:9px}.screen .line.small{width:68%}.project-art.b .screen{transform:translateY(22px) rotate(5deg);border-color:#738BB0;background:#182B46}.project-art.b .screen .bar{background:#A0BDF0}.project-art.b .screen .line{background:#47678F}.project-desc{padding:20px 23px}.project-desc strong{display:block;font:700 22px "Space Grotesk",sans-serif;letter-spacing:-.03em;margin-bottom:6px}.project-desc p{margin:0;font-size:13px;line-height:1.5;color:#61748C}
+.contact{background:#101B2D;border-top:1px solid #314A68;text-align:center;padding:85px 0 95px}.contact h2{font:700 clamp(38px,5vw,62px)/1.08 "Space Grotesk",sans-serif;letter-spacing:-.06em;margin:0 0 18px}.contact h2 em{font-style:normal;color:#99BCEC}.contact p{color:#BDCADB;font-size:15px;line-height:1.65;margin:0 auto 25px;max-width:580px}
+.foot{background:#0C1626;border-top:1px solid #31415A;padding:28px 0;color:#A4B7D0}.foot-row{display:flex;align-items:center;justify-content:space-between;gap:22px}.foot p{font-size:12px;margin:0}
+@media(max-width:1050px){.hero-inner{grid-template-columns:1fr .8fr}.symbol-panel{width:300px}.hero h1{font-size:clamp(49px,6vw,70px)}.nav-links{gap:14px}}
+@media(max-width:780px){.wrap{width:calc(100% - 36px)}.nav{height:68px}.nav-links{display:none}.nav-cta{padding:11px 12px;gap:9px}.brand-word{font-size:23px}.brand-symbol{height:38px;width:30px}.hero{min-height:0}.hero-inner{grid-template-columns:1fr;padding-top:58px;padding-bottom:56px;gap:18px}.hero h1{font-size:clamp(42px,10vw,66px)}.hero-art{min-height:230px;max-height:280px}.symbol-panel{height:230px;width:230px}.art-tag{bottom:4px;right:0}.hero-art .symbol-main{height:77%;width:58%}.intro-row{display:block}.intro-row p{margin-top:10px}.section{padding:57px 0}.head{display:block;margin-bottom:27px}.head p{margin-top:14px}.cards{grid-template-columns:1fr}.service-card{min-height:205px}.portfolio{grid-template-columns:1fr}.contact{padding:63px 0}.foot-row{flex-wrap:wrap}.hero:after{display:none}}
+@media(max-width:390px){.nav-cta{font-size:11px;padding:10px}.hero h1{font-size:41px}.hero p{font-size:14px}.art-tag{right:0}.eyebrow{font-size:9px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+<div class="demo-band"><span>PRÉVIA NÃO PUBLICADA</span> Teste de identidade visual da WebCore. O site oficial continua sem alterações.</div>
+<header class="header">
+  <div class="wrap nav">
+    <a href="#conteudo" class="brand" aria-label="WebCore, página inicial">
+      <svg class="brand-symbol" viewBox="0 0 76 100" aria-hidden="true"><circle cx="27" cy="19" r="11" fill="#A4C5F3"/><path d="M20 47c3-6 9-8 16-5 7 3 10 10 8 18l-9 29c-2 7-11 6-13 1-1-2 0-5 1-8l8-24-11 9c-6 5-14-1-9-7Z" fill="#A4C5F3"/><path d="M39 48 62 36" stroke="#A4C5F3" stroke-width="8" stroke-linecap="round"/><path d="M56 37 62 26" stroke="#A4C5F3" stroke-width="6" stroke-linecap="round"/></svg>
+      <span class="brand-word">webcore<span style="color:#95B7EC">;</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Menu"><a href="#servicos">Serviços</a><a href="#projetos">Projetos</a><a href="#contato">Contato</a></nav>
+    <a class="nav-cta" href="#contato">Solicitar orçamento <span aria-hidden="true">↗</span></a>
+  </div>
+</header>
+<main id="conteudo">
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div>
+        <div class="eyebrow"><span class="dot"></span> DESENVOLVIMENTO DE SITES E SISTEMAS</div>
+        <h1>Tecnologia para<br><strong>o seu negócio.</strong><br>Do seu jeito.</h1>
+        <p>Criamos sites, sistemas e ferramentas para organizar sua empresa. Você nos conta o que precisa, e nós desenvolvemos a solução.</p>
+        <div class="actions"><a class="btn" href="#servicos">Conheça nossos serviços <span>↗</span></a><a href="#projetos" class="text-link">Ver projetos <span>↗</span></a></div>
+      </div>
+      <div class="hero-art">
+        <div class="symbol-panel">
+          <svg class="symbol-main" viewBox="0 0 120 160" role="img" aria-label="Símbolo WebCore: ponto e vírgula estilizado como personagem minimalista">
+            <circle cx="44" cy="28" r="17" fill="currentColor"/>
+            <path d="M39 75c4-11 14-16 24-13 12 4 17 17 12 32l-13 40c-3 9-13 12-20 7-5-3-5-10-3-16l10-30-16 12c-11 8-24-3-16-14Z" fill="currentColor"/>
+            <path d="M66 76 101 59" stroke="currentColor" stroke-width="12" stroke-linecap="round"/>
+            <path d="M94 60 103 43" stroke="currentColor" stroke-width="9" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="art-tag">WEBCORE / IDENTIDADE 2026</div>
+      </div>
+    </div>
+  </section>
+  <section class="intro"><div class="wrap intro-row"><span>O QUE FAZEMOS</span><p>Projetos pensados para resolver problemas reais da sua empresa, com tecnologia que você consegue usar no dia a dia.</p></div></section>
+  <section id="servicos" class="section services">
+    <div class="wrap">
+      <div class="head"><div><div class="kicker">NOSSOS SERVIÇOS</div><h2>Seu negócio merece<br><em>soluções que funcionam.</em></h2></div><p>Da presença online à organização dos atendimentos. Desenvolvemos conforme as necessidades da sua empresa.</p></div>
+      <div class="cards">
+        <article class="service-card"><span>PRESENÇA ONLINE</span><h3>Sites profissionais</h3><p>Seu negócio bem apresentado, com navegação simples e contato direto pelo WhatsApp.</p><div class="card-foot">Conhecer solução <b>↗</b></div></article>
+        <article class="service-card"><span>SOFTWARE SOB MEDIDA</span><h3>Sistemas de gestão</h3><p>Cadastros, consultas, relatórios e rotinas em um ambiente desenvolvido para sua equipe.</p><div class="card-foot">Conhecer solução <b>↗</b></div></article>
+        <article class="service-card"><span>GESTÃO COMERCIAL</span><h3>CRM e automação</h3><p>Organize seus contatos, acompanhe oportunidades e tenha mais controle sobre o atendimento.</p><div class="card-foot">Conhecer solução <b>↗</b></div></article>
+      </div>
+    </div>
+  </section>
+  <section id="projetos" class="section work">
+    <div class="wrap">
+      <div class="head"><div><div class="kicker">PROJETOS</div><h2>Alguns projetos<br><em>da WebCore.</em></h2></div><p>Dois exemplos do nosso trabalho com sites e sistemas personalizados.</p></div>
+      <div class="portfolio">
+        <article class="project"><div class="project-art"><div class="screen"><div class="bar"></div><div class="line"></div><div class="line small"></div><div class="line"></div></div></div><div class="project-desc"><strong>Nomads Barbell Club</strong><p>Um site para apresentar a academia, as modalidades e facilitar o contato com novos alunos.</p></div></article>
+        <article class="project"><div class="project-art b"><div class="screen"><div class="bar"></div><div class="line"></div><div class="line small"></div><div class="line"></div></div></div><div class="project-desc"><strong>Luar Circus</strong><p>Um sistema para organizar turmas, cadastros e presenças em um único lugar.</p></div></article>
+      </div>
+    </div>
+  </section>
+  <section id="contato" class="contact"><div class="wrap"><h2>Vamos conversar sobre<br><em>o seu projeto?</em></h2><p>Conte sua ideia e entenda como a WebCore pode ajudar. Esta página é apenas uma prévia visual; nenhum pedido será enviado.</p><a class="btn" href="#conteudo">Voltar ao início <span>↑</span></a></div></section>
+</main>
+<footer class="foot"><div class="wrap foot-row"><a class="brand" href="#conteudo"><svg class="brand-symbol" viewBox="0 0 76 100" aria-hidden="true"><circle cx="27" cy="19" r="11" fill="#A4C5F3"/><path d="M20 47c3-6 9-8 16-5 7 3 10 10 8 18l-9 29c-2 7-11 6-13 1-1-2 0-5 1-8l8-24-11 9c-6 5-14-1-9-7Z" fill="#A4C5F3"/><path d="M39 48 62 36" stroke="#A4C5F3" stroke-width="8" stroke-linecap="round"/><path d="M56 37 62 26" stroke="#A4C5F3" stroke-width="6" stroke-linecap="round"/></svg><span class="brand-word">webcore<span style="color:#95B7EC">;</span></span></a><p>PRÉVIA DE IDENTIDADE VISUAL · SEM ALTERAR O SITE OFICIAL</p></div></footer>
+</body>
+</html>
