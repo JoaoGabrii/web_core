@@ -34,6 +34,8 @@ OUT.mkdir()
 (OUT / "index.html").write_text(page, encoding="utf-8")
 shutil.copytree(ROOT / "static", OUT / "static")
 shutil.copy2(ROOT / "privacidade.html", OUT / "privacidade.html")
+# Preview is separate from the live homepage; it is not indexed or linked in navigation.
+shutil.copy2(ROOT / "preview-identidade.html", OUT / "preview-identidade.html")
 for demo in ("projeto-nomads.html", "projeto-luar.html"):
     shutil.copy2(ROOT / demo, OUT / demo)
 (OUT / "robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: https://web-core.jgabriel-souza.workers.dev/sitemap.xml\n", encoding="utf-8")
