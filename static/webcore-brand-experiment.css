@@ -1,0 +1,108 @@
+/* WebCore / identidade experimental aplicada ao site em produção — rollback via Git.
+   Somente cores, tipografia e elementos da marca. Fluxos do orçamento preservados. */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+:root{
+ --neo-ink:#101B2D;--neo-ink2:#1B3150;--neo-paper:#F2F5F8;
+ --neo-white:#FFFFFF;--neo-text:#15243B;--neo-muted:#8C9DB6;
+ --neo-blue:#9FC3F2;--neo-primary:#4577C6;--neo-line:#344762;
+}
+body.webcore-v5{background:#101B2D;color:#fff;font-family:'DM Sans',Arial,sans-serif}
+body.webcore-v5 .neo-header{background:#101B2Df5;border-bottom-color:#344762}
+body.webcore-v5 .neo-header .neo-brand,body.webcore-v5 .neo-footer .neo-brand{
+ font-family:Manrope,Arial,sans-serif;font-weight:800;letter-spacing:-.065em
+}
+body.webcore-v5 .neo-brand .brand-mark.brand-semicolon{
+ display:grid!important;place-items:center!important;padding:0!important;
+ border:0!important;background:transparent!important;box-shadow:none!important;
+ width:38px!important;height:44px!important;min-width:38px!important;flex:0 0 38px;
+}
+body.webcore-v5 .neo-brand .brand-semicolon img{
+ width:100%!important;height:100%!important;object-fit:contain!important;transform:none!important;filter:none!important;
+}
+body.webcore-v5 .neo-brand .brand-dot{color:#9FC3F2}
+body.webcore-v5 .neo-header .neo-brand .brand-wordmark{font-size:26px;letter-spacing:-.065em}
+body.webcore-v5 .neo-header-cta{background:#F2F5F8;border-color:#F2F5F8;color:#101B2D}
+body.webcore-v5 .neo-hero{background:#101B2D;border-color:#344762}
+body.webcore-v5 .neo-hero:before{background:linear-gradient(115deg,#101B2D 22%,#16263E 100%)}
+body.webcore-v5 .neo-hero-grid{opacity:.16}
+body.webcore-v5 .neo-hero .neo-hero-inner{position:relative}
+body.webcore-v5 .neo-hero-content{max-width:min(930px,70%)}
+body.webcore-v5 .neo-hero h1{
+ font-family:'Space Grotesk','DM Sans',sans-serif;letter-spacing:-.067em;
+ font-size:clamp(49px,min(7.1vw,11svh),101px);line-height:1.065;
+}
+body.webcore-v5 .neo-hero h1 em{color:#9FC3F2}
+body.webcore-v5 .neo-hero h1>span{color:#fff}
+body.webcore-v5 .neo-hero-lead{color:#B8C8DE}
+body.webcore-v5 .neo-button-bright{background:#4577C6!important;border-color:#4577C6!important;color:#fff!important}
+body.webcore-v5 .neo-button-bright:hover{background:#3468B8!important}
+body.webcore-v5 .neo-hero-brand-art{
+ position:absolute;z-index:0;right:0;top:11%;width:37%;height:73%;
+ display:grid;place-items:center;pointer-events:none;
+}
+body.webcore-v5 .neo-hero-brand-tile{
+ width:min(100%,355px);aspect-ratio:1/1;border:1px solid #526E94;
+ background:#203657;display:flex;align-items:center;justify-content:center;
+ position:relative;
+}
+body.webcore-v5 .neo-hero-brand-tile:before,body.webcore-v5 .neo-hero-brand-tile:after{
+ content:"";width:28px;height:28px;position:absolute;border:2px solid #89A9D2;
+}
+body.webcore-v5 .neo-hero-brand-tile:before{top:-12px;left:-12px;border-right:0;border-bottom:0}
+body.webcore-v5 .neo-hero-brand-tile:after{bottom:-12px;right:-12px;border-left:0;border-top:0}
+body.webcore-v5 .neo-hero-brand-tile img{height:68%;width:55%;object-fit:contain}
+body.webcore-v5 .neo-hero-brand-tile>span{
+ position:absolute;bottom:16px;left:20px;color:#AFC5E4;
+ font:800 9px 'DM Sans',sans-serif;letter-spacing:.17em;
+}
+body.webcore-v5 .neo-intro{background:#E6EDF6;color:#15243B}
+body.webcore-v5 .neo-intro p strong{color:#4577C6}
+body.webcore-v5 .neo-mark{color:#4577C6}
+body.webcore-v5 .neo-section h2,body.webcore-v5 .neo-marketing h2,
+body.webcore-v5 .neo-steps h3,body.webcore-v5 .neo-projects .pf-content h3,
+body.webcore-v5 #planos .neo-service-card h3{
+ font-family:'Space Grotesk','DM Sans',sans-serif;
+}
+body.webcore-v5 .neo-section h2 em,body.webcore-v5 .neo-marketing h2 em{color:#9FC3F2}
+body.webcore-v5 #planos.neo-services{background:#15243B!important;border-bottom-color:#344762}
+body.webcore-v5 #planos .neo-service-card{background:#1B3150!important;border-color:#3C5778!important}
+body.webcore-v5 #planos .neo-service-card.neo-featured{background:#233E61!important;border-color:#6689B5!important}
+body.webcore-v5 #planos .neo-service-card:hover{background:#254263!important;border-color:#83A9D7!important}
+body.webcore-v5 #planos .neo-service-card.selected{background:#244466!important;border-color:#9FC3F2!important}
+body.webcore-v5 #planos .neo-service-card .choose-plan{background:#9FC3F2!important;border-color:#9FC3F2!important;color:#112542!important}
+body.webcore-v5 #planos .neo-service-card .choose-plan:hover{background:#C1D9FA!important}
+body.webcore-v5 .neo-marketing{background:#DCE8F7;border-top-color:#B3CAE8;color:#15243B}
+body.webcore-v5 .neo-marketing h2 em{color:#4577C6}
+body.webcore-v5 .neo-marketing-text>p{color:#385170}
+body.webcore-v5 .neo-process{background:#F2F5F8}
+body.webcore-v5 .neo-process h2 em{color:#4577C6}
+body.webcore-v5 .neo-projects{background:#101B2D!important}
+body.webcore-v5 .neo-contact{background:#E6EDF6!important}
+body.webcore-v5 .neo-contact h2 em{color:#4577C6}
+body.webcore-v5 .neo-footer{background:#0C1626}
+body.webcore-v5 .neo-footer .brand-mark.brand-semicolon{
+ width:53px!important;height:59px!important;min-width:53px!important;flex-basis:53px!important;
+}
+body.webcore-v5 .neo-footer .brand-wordmark{font-size:32px}
+@media(max-width:1100px){
+ body.webcore-v5 .neo-hero-content{max-width:75%}
+ body.webcore-v5 .neo-hero-brand-art{right:-5%;width:38%}
+ body.webcore-v5 .neo-hero-brand-tile{width:min(100%,290px)}
+}
+@media(max-width:720px){
+ body.webcore-v5 .neo-header .neo-brand .brand-wordmark{font-size:22px}
+ body.webcore-v5 .neo-header .neo-brand .brand-mark.brand-semicolon{
+ width:32px!important;height:37px!important;min-width:32px!important;flex-basis:32px!important;
+ }
+ body.webcore-v5 .neo-hero .neo-hero-inner{padding-top:50px}
+ body.webcore-v5 .neo-hero-content{max-width:100%}
+ body.webcore-v5 .neo-hero h1{font-size:clamp(41px,10vw,67px)}
+ body.webcore-v5 .neo-hero-brand-art{position:relative;top:auto;right:auto;width:100%;height:210px;margin:20px 0 32px}
+ body.webcore-v5 .neo-hero-brand-tile{width:200px;height:200px}
+ body.webcore-v5 .neo-hero-brand-tile img{height:68%}
+ body.webcore-v5 .neo-hero-bottom{position:relative}
+}
+@media(max-width:390px){
+ body.webcore-v5 .neo-header .neo-brand .brand-wordmark{font-size:19px}
+ body.webcore-v5 .neo-hero h1{font-size:40px}
+}
