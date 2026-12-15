@@ -13,7 +13,7 @@ privacy = (public / "privacidade.html").read_text(encoding="utf-8")
 
 assert '{% block' not in home, "Unrendered Jinja remains"
 assert '<html lang="pt-BR">' in home, "Wrong page language"
-assert 'Tecnologia para' in home and 'Do seu jeito.' in home
+assert 'Sua ideia.' in home and 'Seu próximo passo.' in home
 assert home.count("<h1") == 1, "Expected exactly one main heading"
 assert 'WebCore | Sites e sistemas para negócios reais' in home
 assert 'Nomad’s Barbell Club' in home and 'Luar Circus' in home, 'Portfolio projects missing'
@@ -21,14 +21,14 @@ assert len(re.findall('data-plan-card="', home)) == 5, "Expected five services"
 assert len(re.findall('class="choose-plan"', home)) == 5, "Five service buttons needed"
 assert all(('id="' + x + '"') in home for x in ("cart-count","marketing-add","growth-combo","orcamento-form","quote-preview","whatsapp-first")), "Missing quote JS controls"
 assert home.count('<h1') == 1
-# Reversible WebCore semicolon brand experiment, header/footer and favicon.
-assert 'webcore-semicolon.svg' in home
-assert home.count('brand-semicolon') == 2
+# Approved orbital identity: transparent site asset, both lockups and browser tab.
+assert 'webcore-orbit.webp?v=official-1' in home
+assert home.count('brand-orbit') == 2
 assert 'wc-monogram' not in home
-assert 'href="/static/webcore-semicolon.svg?v=brand-1"' in home
-assert (public / "static" / "webcore-semicolon.svg").stat().st_size > 300
-assert (public / "static" / "webcore-brand-experiment.css").stat().st_size > 1000
-assert 'webcore-brand-experiment.css?v=1' in home
+assert 'favicon.svg?v=orbital-1' in home
+assert (public / "static" / "webcore-orbit.webp").stat().st_size > 500
+assert (public / "static" / "webcore-orbit.svg").stat().st_size > 1000
+assert (public / "static" / "favicon.svg").stat().st_size > 1000
 
 
 # Keep the compact narrative in its intended order, without breaking the selection flow.
