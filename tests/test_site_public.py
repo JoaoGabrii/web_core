@@ -13,7 +13,7 @@ privacy = (public / "privacidade.html").read_text(encoding="utf-8")
 
 assert '{% block' not in home, "Unrendered Jinja remains"
 assert '<html lang="pt-BR">' in home, "Wrong page language"
-assert 'Tecnologia que' in home and 'transforma' in home and 'negócios.' in home
+assert 'Soluções digitais para <em>seu negócio crescer.</em>' in home
 assert home.count("<h1") == 1, "Expected exactly one main heading"
 assert 'WebCore | Sites e sistemas para negócios reais' in home
 assert 'Nomad’s Barbell Club' in home and 'Luar Circus' in home, 'Portfolio projects missing'
@@ -34,11 +34,11 @@ assert all(f'id="{x}"' in home for x in ("sobre", "faq"))
 
 
 # Keep the editorial narrative and the original selection flow.
-sections = ('id="servicos"', 'id="planos"', 'id="portfolio"', 'id="processo"', 'id="sobre"', 'id="marketing"', 'id="faq"', 'id="orcamento"')
+sections = ('id="servicos"', 'id="planos"', 'id="portfolio"', 'id="sobre"', 'id="marketing"', 'id="faq"', 'id="orcamento"')
 positions = [home.index(section) for section in sections]
 assert positions == sorted(positions), "Homepage sections are not in the expected order"
-assert 'PRESENÇA DIGITAL' in home and 'COMO TRABALHAMOS' in home
-assert 'PROJETOS' in home and 'VAMOS CONVERSAR' in home
+assert 'PRESENÇA DIGITAL' in home and 'id="processo"' not in home
+assert 'class="neo-kicker"' not in home
 assert home.count('<ul class="feature-list">') == 5
 assert 'No decorative step numbers' in (public / 'static' / 'webcore-v5.css').read_text(encoding='utf-8')
 # Ignore embedded demonstration images and scripts when checking visible labels.
@@ -49,7 +49,7 @@ assert 'neo-hero' in home and 'neo-services' in home and 'neo-marketing' in home
 assert home.count('class="wc-service"') == 4, 'Four illustrated service categories required'
 assert home.count('class="wc-benefit"') == 3
 assert 'href="#servicos"' in home and 'data-wc-motion' in brand_css and 'threshold:0.15' in home
-assert 'webcore-brand-2026.css?v=contrast-v3' in home
+assert 'webcore-brand-2026.css?v=copy-brand-v4' in home
 assert 'WEBCORE LANDING V4' in css, "Base styles unavailable"
 new_css = (public / 'static' / 'webcore-v5.css').read_text(encoding='utf-8')
 assert 'Premium editorial design' in new_css and '@media(max-width:720px)' in new_css and '@media(max-width:900px)' in new_css
@@ -65,7 +65,7 @@ assert 'Alunas fictícias' in home, 'Portfolio demo must identify sample data'
 assert '<h1>Política de Privacidade</h1>' in privacy
 assert 'webcoredigital@outlook.com' in privacy
 
-for target in ("planos", "marketing", "portfolio", "processo", "orcamento"):
+for target in ("planos", "marketing", "portfolio", "orcamento"):
     assert f'id="{target}"' in home, f"Missing anchor {target}"
     assert f'href="#{target}"' in home, f"Missing link {target}"
 
@@ -87,3 +87,8 @@ assert 'CRIAÇÃO DE SITES E SISTEMAS' not in home
 assert 'wc-hero-v3' in home and 'wc-art-title' in home
 assert 'id="apresentacao"' not in home and 'id="diferenciais"' not in home
 assert '.pf-card,.wc-values-grid' not in home
+
+assert 'Sites e páginas de vendas' in home and 'landing page' in home
+assert 'Criamos soluções digitais para <em>fazer seu negócio crescer.</em>' in home
+assert 'Atraia <em>mais clientes.</em>' in home
+assert 'href="#processo"' not in home
