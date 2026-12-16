@@ -30,11 +30,11 @@ assert (public / "static" / "favicon.svg").read_text().startswith("<svg")
 assert "webcore-brand-2026.css" in home
 brand_css = (public / "static" / "webcore-brand-2026.css").read_text(encoding="utf-8")
 assert all(x in brand_css for x in ("Archivo", "#243238", "#168C84", "#43C6B5", "#B8C2C5", "#FFFFFF", "prefers-reduced-motion"))
-assert all(f'id="{x}"' in home for x in ("diferenciais", "sobre", "faq"))
+assert all(f'id="{x}"' in home for x in ("sobre", "faq"))
 
 
 # Keep the editorial narrative and the original selection flow.
-sections = ('id="apresentacao"', 'id="servicos"', 'id="portfolio"', 'id="processo"', 'id="diferenciais"', 'id="sobre"', 'id="marketing"', 'id="planos"', 'id="faq"', 'id="orcamento"')
+sections = ('id="servicos"', 'id="planos"', 'id="portfolio"', 'id="processo"', 'id="sobre"', 'id="marketing"', 'id="faq"', 'id="orcamento"')
 positions = [home.index(section) for section in sections]
 assert positions == sorted(positions), "Homepage sections are not in the expected order"
 assert 'PRESENÇA DIGITAL' in home and 'COMO TRABALHAMOS' in home
@@ -49,7 +49,7 @@ assert 'neo-hero' in home and 'neo-services' in home and 'neo-marketing' in home
 assert home.count('class="wc-service"') == 4, 'Four illustrated service categories required'
 assert home.count('class="wc-benefit"') == 3
 assert 'href="#servicos"' in home and 'data-wc-motion' in brand_css and 'threshold:0.15' in home
-assert 'webcore-brand-2026.css?v=reference-v2' in home
+assert 'webcore-brand-2026.css?v=contrast-v3' in home
 assert 'WEBCORE LANDING V4' in css, "Base styles unavailable"
 new_css = (public / 'static' / 'webcore-v5.css').read_text(encoding='utf-8')
 assert 'Premium editorial design' in new_css and '@media(max-width:720px)' in new_css and '@media(max-width:900px)' in new_css
@@ -82,3 +82,8 @@ with tempfile.TemporaryDirectory() as directory:
         subprocess.run(["node", "--check", str(script)], check=True)
 
 print(f"Website checked: {len(home):,} HTML chars, {len(css):,} CSS chars, {len(scripts)} inline scripts.")
+
+assert 'CRIAÇÃO DE SITES E SISTEMAS' not in home
+assert 'wc-hero-v3' in home and 'wc-art-title' in home
+assert 'id="apresentacao"' not in home and 'id="diferenciais"' not in home
+assert '.pf-card,.wc-values-grid' not in home
