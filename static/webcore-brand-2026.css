@@ -303,3 +303,20 @@ body.webcore-v5 #planos .neo-service-card h3 .neo-card-icon{position:absolute;ri
  body.webcore-v5 .neo-header .neo-header-cta .cart-count{font-size:10px;margin-left:0;flex-shrink:0}
  body.webcore-v5 .neo-header .neo-menu-toggle{width:43px;min-width:43px;flex-shrink:0}
 }
+
+/* Header identity: optical height matches the two-line wordmark.
+   Override legacy important dimensions from style.css, header only. */
+body.webcore-v5 .neo-header .neo-brand .brand-mark.brand-faceted{
+ font-size:inherit;
+ width:1.8em!important;height:1.5em!important;
+ min-width:0;flex:0 0 auto;padding:0!important;
+}
+body.webcore-v5 .neo-header .neo-brand .brand-faceted img{
+ display:block;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;
+}
+body.webcore-v5 .neo-header .neo-brand .brand-wordmark{
+ display:grid;justify-items:start;align-content:center;text-align:left;
+}
+body.webcore-v5 .neo-header .neo-brand .brand-wordmark small{
+ justify-self:start;text-align:left;text-indent:0;margin:0!important;padding:0!important;
+}
