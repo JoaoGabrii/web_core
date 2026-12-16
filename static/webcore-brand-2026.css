@@ -99,3 +99,108 @@ body.webcore-v5 .neo-footer-bottom{border-color:#ffffff30}
 @media(max-width:900px){body.webcore-v5 .neo-header .neo-links{background:#fff!important;border-color:var(--wc-line);box-shadow:0 16px 32px #24323816}body.webcore-v5 .neo-header .neo-links a{color:var(--wc-graphite)!important;border-color:var(--wc-line)}body.webcore-v5 .neo-header .neo-menu-toggle{background:#fff!important;border-color:var(--wc-gray)}body.webcore-v5 .neo-header .neo-menu-toggle span{background:#243238!important}}
 @media(max-width:720px){body.webcore-v5 .neo-hero .neo-hero-inner{padding-top:38px;padding-bottom:20px}body.webcore-v5 .neo-brand .brand-mark.brand-faceted{width:36px;height:36px}body.webcore-v5 .neo-header .neo-brand{font-size:20px}.wc-hero-visual{min-height:310px;padding-bottom:68px}.wc-browser-body{min-height:210px}.wc-screen{padding:14px 10px}.wc-chart{height:55px}.wc-flow{bottom:32px;left:0}.wc-flow>div{font-size:8px;padding:8px 5px}.wc-phone{bottom:32px}.wc-visual-caption{font-size:7px}.wc-values-grid article{padding:22px}body.webcore-v5 .neo-hero-bottom{display:flex;flex-wrap:wrap;gap:9px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}body.webcore-v5 *,body.webcore-v5 *::before,body.webcore-v5 *::after{animation:none!important;transition:none!important}}
+
+
+/* Reference V2 — editorial, illustration-led layout. Brand briefing remains authoritative. */
+body.webcore-v5{--neo-width:1240px}
+body.webcore-v5 .neo-container,body.webcore-v5 .neo-section>.neo-container{width:min(1240px,calc(100% - 96px));margin-inline:auto}
+body.webcore-v5 .neo-nav{height:82px;gap:18px}
+body.webcore-v5 .neo-links{gap:clamp(13px,1.6vw,26px)}
+body.webcore-v5 .neo-links a{font-size:14px}
+body.webcore-v5 .neo-header-cta{font-size:13px;min-height:44px}
+body.webcore-v5 .neo-hero{background:#fff;border:0}
+body.webcore-v5 .neo-hero:before{background:none}
+body.webcore-v5 .neo-hero-grid{display:none}
+body.webcore-v5 .neo-hero .neo-hero-inner{min-height:0;padding-block:clamp(65px,8vw,126px) 54px;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);justify-content:normal}
+body.webcore-v5 .neo-hero .neo-hero-content{max-width:none}
+body.webcore-v5 .neo-hero h1{font-size:clamp(48px,5.8vw,84px);line-height:1.04;letter-spacing:-.055em}
+body.webcore-v5 .neo-hero-lead{font-size:clamp(17px,1.5vw,20px);max-width:480px;margin:25px 0 30px;line-height:1.58}
+body.webcore-v5 .neo-button{font-size:14px;min-height:50px;padding:14px 21px}
+body.webcore-v5 .neo-text-link{font-size:14px}
+body.webcore-v5 .neo-text-link:hover{color:#243238;border-color:#243238}
+.wc-hero-visual{width:100%;min-height:430px;padding:45px 42px 90px 20px}
+.wc-hero-visual:before{content:"";position:absolute;inset:0 0 24px 0;background:#e7f5f1;border-radius:42% 48% 22% 27%;z-index:-1}
+.wc-hero-visual:after{content:"";position:absolute;top:5%;right:7%;width:22%;aspect-ratio:1;background:#43c6b5;border-radius:50%;opacity:.3;z-index:-1}
+.wc-browser{transform:none;box-shadow:9px 12px 0 #2432380d,0 16px 30px #24323813;border-color:#a6c4bd}
+.wc-browser-body{min-height:300px}
+.wc-screen{padding:27px 20px}
+.wc-screen>strong{font-size:clamp(18px,2vw,28px)}
+.wc-chart{height:115px}
+.wc-phone{right:5px;bottom:49px;max-width:165px}
+.wc-flow{left:20px;bottom:49px}
+.wc-visual-caption{left:20px}
+body.webcore-v5 .neo-hero-bottom{margin-top:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding-top:24px;border-top:1px solid var(--wc-line)}
+.wc-benefit{display:flex;align-items:center;gap:12px;color:var(--wc-graphite);font-size:15px;font-weight:600;letter-spacing:0}
+.wc-benefit svg{width:30px;height:30px;color:var(--wc-action);flex:none}
+body.webcore-v5 .neo-section{display:block;min-height:0;height:auto;padding-block:clamp(76px,8vw,124px)}
+body.webcore-v5 .neo-section h2,body.webcore-v5 .neo-marketing h2{font-size:clamp(38px,4.1vw,61px);line-height:1.08;letter-spacing:-.045em}
+body.webcore-v5 .neo-section .neo-kicker{font-size:12px;margin-bottom:15px}
+body.webcore-v5 .neo-section-head{margin-bottom:45px;gap:40px}
+body.webcore-v5 .neo-section-head>p{max-width:420px;font-size:17px;line-height:1.65}
+body.webcore-v5 .wc-intro{background:#d9f1ec}
+.wc-intro-grid{display:grid;grid-template-columns:1fr .9fr;gap:clamp(35px,9vw,135px);align-items:center}
+.wc-intro-grid p{font-size:clamp(17px,1.6vw,20px);line-height:1.7;color:var(--wc-graphite);margin:0}
+.wc-service-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.wc-service{min-width:0;display:flex;flex-direction:column;align-items:flex-start}
+.wc-service-art{width:100%;aspect-ratio:1.25;background:#e8f6f2;border:1px solid #b8d8d1;border-radius:10px;display:grid;place-items:center;overflow:hidden;margin-bottom:24px}
+.wc-service-art svg{width:86%;height:86%;transition:transform .35s ease}
+.wc-service:hover .wc-service-art svg{transform:translateY(-5px) scale(1.03)}
+.wc-service h3{font-size:23px;line-height:1.15;letter-spacing:-.03em;margin:0 0 12px}
+.wc-service p{font-size:15px;line-height:1.65;color:var(--wc-muted);margin:0 0 20px}
+.wc-service a{margin-top:auto;color:var(--wc-action);font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+body.webcore-v5 .neo-projects{background:#f3f8f7!important}
+body.webcore-v5 .neo-projects .pf-stage{min-height:clamp(245px,28vw,365px);max-height:none}
+body.webcore-v5 .neo-projects .pf-content{padding:30px!important}
+body.webcore-v5 .neo-projects .pf-content h3{font-size:28px}
+body.webcore-v5 .neo-projects .pf-content>p{font-size:15px;line-height:1.6}
+body.webcore-v5 .neo-projects .pf-value{font-size:14px;padding:16px 0!important}
+body.webcore-v5 .neo-projects .pf-action{background:var(--wc-action)!important;color:#fff!important;padding:15px 17px}
+body.webcore-v5 .neo-projects .pf-action:hover{background:#0d5853!important}
+body.webcore-v5 .neo-process{background:#fff}
+body.webcore-v5 .neo-steps article{padding:28px 24px 34px}
+body.webcore-v5 .neo-steps h3{font-size:22px}
+body.webcore-v5 .neo-steps p{font-size:15px;line-height:1.6}
+body.webcore-v5 .wc-values{background:#e9f7f4}
+.wc-values-grid{gap:24px}
+.wc-values-grid article{background:#fff;padding:32px}
+body.webcore-v5 .wc-about{background:#fff}
+.wc-about-grid p{font-size:17px;margin:22px 0 26px}
+.wc-about-mark{background:#e9f7f4;border:0;min-height:290px}
+body.webcore-v5 .neo-marketing{padding-block:70px}
+body.webcore-v5 .neo-marketing-text>p{font-size:17px}
+body.webcore-v5 #planos.neo-services{display:block;min-height:0;background:#f3f8f7!important;padding-block:clamp(76px,8vw,120px)!important}
+body.webcore-v5 #planos.neo-services>.neo-container{width:min(1240px,calc(100% - 96px))}
+body.webcore-v5 #planos .neo-section-head{margin-bottom:40px}
+body.webcore-v5 #planos .neo-section-head h2{font-size:clamp(38px,4vw,61px)}
+body.webcore-v5 #planos .neo-section-head>p{font-size:17px;max-width:420px}
+body.webcore-v5 #planos .neo-plan-grid{gap:18px}
+body.webcore-v5 #planos .neo-service-card{padding:28px!important;height:auto}
+body.webcore-v5 #planos .neo-service-card h3{font-size:30px}
+body.webcore-v5 #planos .neo-service-card .plan-sub{font-size:15px;margin-bottom:12px!important}
+body.webcore-v5 #planos .neo-service-card .plan-desc{font-size:14px;line-height:1.6;margin-bottom:15px!important}
+body.webcore-v5 #planos .neo-service-card .feature-list{gap:8px;margin-bottom:22px!important}
+body.webcore-v5 #planos .neo-service-card .feature-list li{font-size:14px;line-height:1.5}
+body.webcore-v5 #planos .neo-service-card .plan-foot{flex-wrap:wrap;gap:12px;padding-top:16px!important}
+body.webcore-v5 #planos .neo-service-card .choose-plan{font-size:13px;min-height:44px;padding:11px 14px!important;white-space:normal}
+body.webcore-v5 #planos .neo-service-note{font-size:13px;margin-top:22px}
+body.webcore-v5 .wc-faq{background:#fff}
+.wc-faq summary{font-size:17px}
+body.webcore-v5 .neo-contact{background:#e9f7f4!important}
+body.webcore-v5 .neo-contact-info>p{font-size:16px;line-height:1.65}
+body.webcore-v5 #orcamento-form.neo-form{padding:clamp(22px,3vw,36px)!important}
+body.webcore-v5 .neo-form input:not([type=checkbox]){min-height:46px!important;font-size:16px}
+body.webcore-v5 .neo-form textarea{min-height:100px!important;font-size:16px}
+/* Enter once at 15% visibility; preserve readable content without JS. */
+.wc-reveal.wc-visible{animation-duration:1.2s;animation-timing-function:cubic-bezier(.2,.65,.3,1)}
+.wc-reveal.wc-visible[data-wc-motion="fade"]{animation-name:wc-fade}
+.wc-reveal.wc-visible[data-wc-motion="left"]{animation-name:wc-left}
+.wc-reveal.wc-visible[data-wc-motion="right"]{animation-name:wc-side}
+@keyframes wc-fade{from{opacity:0}to{opacity:1}}
+@keyframes wc-left{from{opacity:0;translate:-36px 0}to{opacity:1;translate:0 0}}
+@keyframes wc-side{from{opacity:0;translate:36px 0}to{opacity:1;translate:0 0}}
+@keyframes wc-rise{from{opacity:0;translate:0 32px}to{opacity:1;translate:0 0}}
+@media(max-width:1050px){body.webcore-v5 .neo-container,body.webcore-v5 .neo-section>.neo-container,body.webcore-v5 #planos.neo-services>.neo-container{width:calc(100% - 48px)}.wc-service-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}.wc-hero-visual{min-height:390px}.wc-browser-body{min-height:260px}.wc-chart{height:86px}body.webcore-v5 .neo-links a{font-size:12px}}
+@media(max-width:900px){body.webcore-v5 .neo-nav{height:66px}body.webcore-v5 .neo-hero .neo-hero-inner{grid-template-columns:1fr;padding-block:55px 35px;gap:30px}.wc-hero-visual{max-width:620px;margin-inline:auto}.wc-intro-grid{grid-template-columns:1fr;gap:22px}.wc-about-mark{min-height:210px}}
+@media(max-width:720px){body.webcore-v5 .neo-container,body.webcore-v5 .neo-section>.neo-container,body.webcore-v5 #planos.neo-services>.neo-container{width:calc(100% - 36px)}body.webcore-v5 .neo-hero h1{font-size:clamp(42px,10vw,64px)}body.webcore-v5 .neo-section,body.webcore-v5 #planos.neo-services{padding-block:58px!important}body.webcore-v5 .neo-hero .neo-hero-inner{padding-top:40px}body.webcore-v5 .neo-section-head{margin-bottom:30px}body.webcore-v5 .neo-section-head>p,body.webcore-v5 #planos .neo-section-head>p{font-size:16px}.wc-hero-visual{min-height:320px;padding:26px 28px 68px 12px}.wc-browser-body{min-height:218px}.wc-screen{padding:14px 10px}.wc-chart{height:56px}.wc-phone{bottom:34px}.wc-flow{bottom:35px;left:12px}.wc-visual-caption{left:12px}body.webcore-v5 .neo-hero-bottom{grid-template-columns:1fr;gap:14px}.wc-service-grid{gap:28px 15px}.wc-service-art{margin-bottom:15px}.wc-service h3{font-size:20px}.wc-service p{font-size:14px}body.webcore-v5 #planos .neo-service-card{padding:23px!important}body.webcore-v5 .neo-projects .pf-content{padding:22px!important}body.webcore-v5 .neo-projects .pf-stage{min-height:245px}body.webcore-v5 .neo-marketing{padding-block:55px}}
+@media(max-width:420px){.wc-service-grid{grid-template-columns:1fr}.wc-service-art{aspect-ratio:1.55}.wc-service-art svg{width:75%}.wc-hero-visual{min-height:290px}.wc-browser-body{min-height:190px}.wc-phone{min-width:91px}.wc-flow{width:65%}}
+@media(prefers-reduced-motion:reduce){body.webcore-v5 *,body.webcore-v5 *::before,body.webcore-v5 *::after{animation:none!important;transition:none!important}}
