@@ -291,3 +291,15 @@ body.webcore-v5 #planos .neo-service-card h3 .neo-card-icon{position:absolute;ri
 @media(max-width:1100px){body.webcore-v5 .neo-header .neo-brand .brand-mark.brand-faceted{width:68px;height:60px}}
 @media(max-width:720px){body.webcore-v5 .neo-header .neo-brand .brand-mark.brand-faceted{width:58px;height:54px}}
 @media(max-width:360px){body.webcore-v5 .neo-header .neo-brand .brand-mark.brand-faceted{width:48px;height:48px}}
+
+/* Fit the brand, quote action and menu within narrow mobile headers. */
+@media(max-width:520px){
+ body.webcore-v5 .neo-header .neo-nav{gap:8px;width:calc(100% - 28px)}
+ body.webcore-v5 .neo-header .neo-brand{font-size:clamp(20px,5.8vw,27px);gap:6px;min-width:0}
+ body.webcore-v5 .neo-header .neo-brand .brand-mark.brand-faceted{width:clamp(40px,12vw,58px);height:clamp(40px,12vw,54px)}
+ body.webcore-v5 .neo-header .brand-wordmark small{font-size:clamp(7px,1.9vw,8.5px)}
+ body.webcore-v5 .neo-header .neo-header-cta{font-size:0;min-width:44px;min-height:44px;padding:8px;gap:4px;flex-shrink:0;margin-left:auto}
+ body.webcore-v5 .neo-header .neo-header-cta>span:first-child{font-size:17px}
+ body.webcore-v5 .neo-header .neo-header-cta .cart-count{font-size:10px;margin-left:0;flex-shrink:0}
+ body.webcore-v5 .neo-header .neo-menu-toggle{width:43px;min-width:43px;flex-shrink:0}
+}
