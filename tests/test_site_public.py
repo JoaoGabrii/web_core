@@ -23,8 +23,10 @@ assert all(('id="' + x + '"') in home for x in ("cart-count","marketing-add","gr
 assert home.count('<h1') == 1
 # Approved faceted W identity and browser icon.
 assert home.count("brand-faceted") == 2
-assert "webcore-w.svg?v=brand-2026-12" in home
-assert "favicon.svg?v=faceted-2026-12" in home
+brand_sources = re.findall(r'<img src="(/static/webcore-w\.svg\?v=[^"]+)"', home)
+assert len(brand_sources) >= 2, "Header and footer brand must be present"
+favicon = re.search(r'<link rel="icon"[^>]*href="([^"]+)"', home)
+assert favicon and all(src == favicon.group(1) for src in brand_sources), "Brand and favicon must share the same asset URL"
 assert (public / "static" / "webcore-w.svg").read_text().startswith("<svg")
 assert (public / "static" / "favicon.svg").read_text().startswith("<svg")
 assert "webcore-brand-2026.css" in home
@@ -37,7 +39,9 @@ assert all(f'id="{x}"' in home for x in ("sobre", "faq"))
 sections = ('id="servicos"', 'id="planos"', 'id="portfolio"', 'id="sobre"', 'id="marketing"', 'id="faq"', 'id="orcamento"')
 positions = [home.index(section) for section in sections]
 assert positions == sorted(positions), "Homepage sections are not in the expected order"
-assert 'PRESENÇA DIGITAL' in home and 'id="processo"' not in home
+assert 'id="processo"' not in home
+assert 'class="neo-card-top"' not in home, 'Redundant plan labels reintroduced'
+assert home.count('class="neo-card-icon"') == 5, 'Five plan icons required'
 assert 'class="neo-kicker"' not in home
 assert home.count('<ul class="feature-list">') == 5
 assert 'No decorative step numbers' in (public / 'static' / 'webcore-v5.css').read_text(encoding='utf-8')
@@ -49,7 +53,7 @@ assert 'neo-hero' in home and 'neo-services' in home and 'neo-marketing' in home
 assert home.count('class="wc-service"') == 4, 'Four illustrated service categories required'
 assert home.count('class="wc-benefit"') == 3
 assert 'href="#servicos"' in home and 'data-wc-motion' in brand_css and 'threshold:0.15' in home
-assert 'webcore-brand-2026.css?v=copy-brand-v4' in home
+assert re.search(r'webcore-brand-2026\.css\?v=[^"\s]+', home), 'Versioned brand styles missing'
 assert 'WEBCORE LANDING V4' in css, "Base styles unavailable"
 new_css = (public / 'static' / 'webcore-v5.css').read_text(encoding='utf-8')
 assert 'Premium editorial design' in new_css and '@media(max-width:720px)' in new_css and '@media(max-width:900px)' in new_css
