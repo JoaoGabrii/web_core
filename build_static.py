@@ -38,8 +38,8 @@ shutil.copy2(ROOT / "privacidade.html", OUT / "privacidade.html")
 shutil.copy2(ROOT / "preview-identidade.html", OUT / "preview-identidade.html")
 for demo in ("projeto-nomads.html", "projeto-luar.html"):
     shutil.copy2(ROOT / demo, OUT / demo)
-(OUT / "robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: https://web-core.jgabriel-souza.workers.dev/sitemap.xml\n", encoding="utf-8")
-(OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://web-core.jgabriel-souza.workers.dev/</loc></url><url><loc>https://web-core.jgabriel-souza.workers.dev/privacidade.html</loc></url></urlset>', encoding="utf-8")
+(OUT / "robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: https://webcoredigital.com.br/sitemap.xml\n", encoding="utf-8")
+(OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://webcoredigital.com.br/</loc></url><url><loc>https://webcoredigital.com.br/privacidade.html</loc></url></urlset>', encoding="utf-8")
 (OUT / "_headers").write_text(
     "/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: DENY\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com data:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'\n"
     "/static/*\n  Cache-Control: public, max-age=3600\n",

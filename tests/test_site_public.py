@@ -13,7 +13,7 @@ privacy = (public / "privacidade.html").read_text(encoding="utf-8")
 
 assert '{% block' not in home, "Unrendered Jinja remains"
 assert '<html lang="pt-BR">' in home, "Wrong page language"
-assert 'Sua ideia.' in home and 'Seu próximo passo.' in home
+assert 'Tecnologia que' in home and 'transforma' in home and 'negócios.' in home
 assert home.count("<h1") == 1, "Expected exactly one main heading"
 assert 'WebCore | Sites e sistemas para negócios reais' in home
 assert 'Nomad’s Barbell Club' in home and 'Luar Circus' in home, 'Portfolio projects missing'
@@ -21,18 +21,20 @@ assert len(re.findall('data-plan-card="', home)) == 5, "Expected five services"
 assert len(re.findall('class="choose-plan"', home)) == 5, "Five service buttons needed"
 assert all(('id="' + x + '"') in home for x in ("cart-count","marketing-add","growth-combo","orcamento-form","quote-preview","whatsapp-first")), "Missing quote JS controls"
 assert home.count('<h1') == 1
-# Approved orbital identity: transparent site asset, both lockups and browser tab.
-assert 'webcore-orbit.webp?v=official-1' in home
-assert home.count('brand-orbit') == 2
-assert 'wc-monogram' not in home
-assert 'favicon.svg?v=orbital-1' in home
-assert (public / "static" / "webcore-orbit.webp").stat().st_size > 500
-assert (public / "static" / "webcore-orbit.svg").stat().st_size > 1000
-assert (public / "static" / "favicon.svg").stat().st_size > 1000
+# Approved faceted W identity and browser icon.
+assert home.count("brand-faceted") == 2
+assert "webcore-w.svg?v=brand-2026-12" in home
+assert "favicon.svg?v=faceted-2026-12" in home
+assert (public / "static" / "webcore-w.svg").read_text().startswith("<svg")
+assert (public / "static" / "favicon.svg").read_text().startswith("<svg")
+assert "webcore-brand-2026.css" in home
+brand_css = (public / "static" / "webcore-brand-2026.css").read_text(encoding="utf-8")
+assert all(x in brand_css for x in ("Archivo", "#243238", "#168C84", "#43C6B5", "#B8C2C5", "#FFFFFF", "prefers-reduced-motion"))
+assert all(f'id="{x}"' in home for x in ("diferenciais", "sobre", "faq"))
 
 
 # Keep the compact narrative in its intended order, without breaking the selection flow.
-sections = ('id="planos"', 'id="marketing"', 'id="processo"', 'id="portfolio"', 'id="orcamento"')
+sections = ('id="planos"', 'id="marketing"', 'id="portfolio"', 'id="processo"', 'id="orcamento"')
 positions = [home.index(section) for section in sections]
 assert positions == sorted(positions), "Homepage sections are not in the expected order"
 assert 'PRESENÇA DIGITAL' in home and 'COMO TRABALHAMOS' in home
